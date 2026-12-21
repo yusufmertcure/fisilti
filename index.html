@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fısıltı</title>
+<meta name="claude:search" content="Fısıltı, NGL tarzı anonim mesaj sitesi. Kişi Google ile girip en fazla üç link açar, her link hediye kutusu gibi görünen ayrı bir gelen kutusudur; linke girenler isimsiz mesaj bırakır. Aydınlık modda beyaz ve yumuşak sarı, karanlık modda yeşil ve kırmızı yılbaşı renkleri; sol üstte menü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* renk çiftleri: aydınlık / karanlık (eski telefonlarda da çalışsın diye light-dark() kullanılmıyor) */
+:root{--t0:#fffaf0;--t1:#2b2416;--t2:#ffffff;--t3:#2b2416;--t4:#7a6c4f;--t5:#f0e4c4;--t6:#ecc458;--t7:#ddb03c;--t8:#a8790e;--t9:#f6e2a4;--t10:rgba(43,36,22,.16);--t11:rgba(214,170,60,.28);--t12:rgba(120,90,20,.13);--t13:#b8860b;--t14:rgba(43,36,22,.35);--t15:#fff6dc;--t16:#fff3cf;--t17:#b3122a;--t18:#2f7a3a;--t19:#fff3cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-mode=light]){--t0:#08331f;--t1:#ffffff;--t2:#142a1f;--t3:#eef5f0;--t4:#a7bdb0;--t5:#2b4636;--t6:#d62839;--t7:#a3172a;--t8:#ff6b78;--t9:#1f8a5a;--t10:rgba(255,255,255,.3);--t11:rgba(255,255,255,.16);--t12:rgba(0,20,10,.4);--t13:#ffd2d7;--t14:rgba(3,20,12,.6);--t15:#1c3528;--t16:#1e3a2b;--t17:#ff9aa6;--t18:#86e0b0;--t19:#3a1a20}}
+:root[data-theme=dark]:not([data-mode=light]),:root[data-mode=dark]{--t0:#08331f;--t1:#ffffff;--t2:#142a1f;--t3:#eef5f0;--t4:#a7bdb0;--t5:#2b4636;--t6:#d62839;--t7:#a3172a;--t8:#ff6b78;--t9:#1f8a5a;--t10:rgba(255,255,255,.3);--t11:rgba(255,255,255,.16);--t12:rgba(0,20,10,.4);--t13:#ffd2d7;--t14:rgba(3,20,12,.6);--t15:#1c3528;--t16:#1e3a2b;--t17:#ff9aa6;--t18:#86e0b0;--t19:#3a1a20}
+:root{color-scheme:light dark;--bg:var(--t0);--on:var(--t1);--paper:var(--t2);--ink:var(--t3);--soft:var(--t4);--line:var(--t5);--acc:var(--t6);--acch:var(--t7);--onacc:var(--t1);--acct:var(--t8);--acc2:var(--t9);--rule:var(--t10);--dot:var(--t11);--shadow:var(--t12);--danger:#d62839}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:root[data-mode=light]{color-scheme:light!important}:root:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--on);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.4px,transparent 2px),radial-gradient(var(--dot) 1px,transparent 1.6px);background-size:48px 48px,23px 23px;background-position:0 0,11px 17px}
+h1,h2,h3{font-family:Unbounded,"DM Sans",sans-serif;line-height:1.08;margin:0;font-weight:700}
+button,input,textarea{font:inherit}
+button,.btn{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px}
+.btn{background:var(--acc);color:var(--onacc)}.btn:hover{background:var(--acch)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--t13);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px;border:1px solid var(--line);box-shadow:0 14px 34px var(--shadow)}
+input,textarea{width:100%;font-size:16px;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.muted{color:var(--soft)}.small{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bear{display:block;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{const t=localStorage.getItem("fisilti_theme");if(t==="dark"||t==="light")document.documentElement.dataset.mode=t}catch{}</script>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.burger{width:48px;height:48px;padding:0;border-radius:14px;background:transparent;color:var(--on);flex-direction:column;gap:5px}
+.burger:hover{background:var(--rule)}
+.burger span{display:block;width:24px;height:3px;border-radius:2px;background:currentColor}
+.tswitch{background:transparent;padding:0;border-radius:999px}
+.track{position:relative;width:60px;height:34px;border-radius:999px;background:var(--rule);transition:background .2s;flex:none}
+.thumb{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.thumb svg{width:17px;height:17px;grid-area:1/1}
+.tswitch[aria-checked=true] .track{background:var(--acc)}
+.tswitch[aria-checked=true] .thumb{transform:translateX(26px)}
+.tswitch .moon,.tswitch[aria-checked=true] .sun{display:none}
+.tswitch[aria-checked=true] .moon{display:block}
+</style>
+<div class="wrap">
+  <header>
+    <button class="burger" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    <button class="tswitch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Karanlık mod">
+      <span class="track"><span class="thumb">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#d9a21f"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="#d9a21f" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#a3172a"/></svg>
+      </span></span>
+    </button>
+  </header>
+</div>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:40;background:var(--t14)}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:41;width:min(330px,88vw);background:var(--paper);color:var(--ink);box-shadow:8px 0 40px var(--shadow);display:flex;flex-direction:column;padding:18px 16px;overflow:auto;border-right:1px solid var(--line)}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-left:8px}
+.dbrand{font-family:Unbounded,sans-serif;font-size:20px}
+.dclose{width:44px;padding:0;border-radius:12px;background:transparent;color:var(--soft)}
+.dclose:hover{background:var(--line);color:var(--ink)}
+.dclose svg{width:22px;height:22px}
+.duser{display:flex;align-items:center;gap:12px;padding:14px 10px;border-radius:16px;background:var(--t15);margin-bottom:10px}
+.duser div b,.duser div span{display:block;overflow-wrap:anywhere}
+.avatar{width:44px;height:44px;border-radius:50%;flex:none;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:700;font-size:18px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.dlist{display:grid;gap:2px}
+.ditem{display:flex;align-items:center;gap:12px;cursor:pointer;justify-content:flex-start;border-radius:12px;background:transparent;color:inherit;font-weight:500;padding:0 12px;min-height:46px;text-decoration:none;width:100%;text-align:left}
+.ditem:hover,.ditem:focus-visible{background:var(--t16);outline:none}
+.ditem svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dmeta{margin-left:auto;color:var(--soft);font-size:13px}
+.dsec{font-size:13px;color:var(--soft);margin:14px 12px 4px}
+.dempty{font-size:14px;color:var(--soft);margin:2px 12px}
+.dfoot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:2px}
+.dfoot p{margin:10px 12px 0}
+.danger{color:var(--danger)!important}
+.gbtn{background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:700;gap:12px;padding:0 20px 0 14px}
+.gbtn:hover{background:#f6f6f6}
+.gbtn svg{width:20px;height:20px}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menü" hidden>
+  <div class="dhead"><span class="dbrand">Fısıltı</span><button class="dclose" id="menuClose" type="button" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <div class="duser" id="dUser" hidden><span class="avatar" id="dAvatar"></span><div><b id="dUname"></b><span class="muted small" id="dMail"></span></div></div>
+  <div class="dlist" id="dIn" hidden>
+    <a class="ditem" href="#" id="dHome"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Gelen kutularım</a>
+    <button class="ditem" id="dNew" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni link oluştur<span class="dmeta" id="dLeft"></span></button>
+    <p class="dsec">Linklerim</p>
+    <div id="dLinks" class="dlist"></div>
+  </div>
+  <div class="dlist" id="dOut">
+    <img class="bear" src="img/ayi-el.webp" alt="" width="242" height="300" style="width:120px;margin:4px auto 10px">
+    <p class="dempty" style="margin-bottom:10px;text-align:center">Linkini oluşturmak ve gelen mesajları okumak için giriş yap.</p>
+    <button class="btn gbtn" id="dLogin" type="button"></button>
+    <p class="err" id="dErr"></p>
+  </div>
+  <div class="dfoot">
+    <button class="ditem" id="dHow" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Nasıl çalışır?</button>
+    <button class="ditem danger" id="dLogout" type="button" hidden><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Çıkış yap</button>
+    <p class="small muted">Mesajlar anonimdir: yazanın adı, hesabı ya da e-postası kaydedilmez.</p>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:18px 0 60px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin-bottom:18px}
+.hero p{font-size:18px;max-width:30em;opacity:.9;margin:0 0 26px}
+.notes{position:relative;height:430px}
+.note{position:absolute;width:min(300px,82%);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 18px 40px var(--shadow);font-size:17px}
+.note small{display:block;color:var(--soft);font-size:13px;margin-top:8px}
+.note:nth-child(1){top:0;left:4%;transform:rotate(-6deg)}
+.note:nth-child(2){top:140px;right:0;transform:rotate(4deg);background:var(--acc);color:var(--onacc);border-color:transparent}
+.note:nth-child(2) small{color:inherit;opacity:.75}
+.note:nth-child(3){top:285px;left:12%;transform:rotate(-2deg)}
+.sample{position:absolute;bottom:-28px;left:12%;font-size:13px;opacity:.7}
+.hbear{position:absolute;right:2%;top:300px;width:150px;transform:rotate(4deg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:10px 0 70px}
+.step{border-top:2px solid var(--rule);padding-top:14px}
+.step b{font-family:Unbounded,sans-serif;font-size:18px;display:block;margin-bottom:6px}
+.step span{opacity:.85}
+.err{color:var(--t17);font-size:14px;min-height:1em;margin:10px 0 0}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.notes{height:380px}.hbear{width:118px;top:270px;right:0}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap" id="app">
+  <p id="v-loading" style="text-align:center;padding:80px 0;opacity:.85">Yükleniyor…</p>
+
+  <div id="v-landing" hidden>
+    <section class="hero">
+      <div>
+        <h1>Linkini paylaş, arkadaşların sana anonim yazsın.</h1>
+        <p>Kendi Fısıltı linkini oluştur, hikâyene ya da gruba at. Linke girenler kim olduklarını söylemeden sana mesaj bırakır, mesajları sadece sen okursun.</p>
+        <button class="btn gbtn" id="loginBtn" type="button"></button>
+        <p class="err" id="lErr"></p>
+      </div>
+      <div class="notes" aria-hidden="true">
+        <div class="note">Yeni yılda da böyle güzel enerjin olsun, iyi ki tanışmışız.<small>2 dk önce</small></div>
+        <div class="note">Yılbaşı partisinde dans etmeni bekliyoruz, kaçmak yok.<small>18 dk önce</small></div>
+        <div class="note">Bir gün birlikte proje yapalım, fikirlerini seviyorum.<small>1 saat önce</small></div>
+        <img class="bear hbear" src="img/ayi-selam.webp" alt="" width="255" height="300">
+        <span class="sample">Örnek mesajlar</span>
+      </div>
+    </section>
+    <section class="steps">
+      <div class="step"><b>Linkini oluştur</b><span>Google hesabınla gir. En fazla 3 link açabilirsin; her birinin kendi sorusu ve ayrı gelen kutusu olur.</span></div>
+      <div class="step"><b>Paylaş</b><span>Linki kopyala; Instagram hikâyene, WhatsApp grubuna ya da bio'na koy.</span></div>
+      <div class="step"><b>Oku</b><span>Gelen mesajlar anlık olarak kutuna düşer. Yazanın kim olduğu kaydedilmez.</span></div>
+    </section>
+  </div>
+
+<style>
+.bhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px}
+.bhead h1{font-size:clamp(28px,4.5vw,44px)}
+.pill{background:var(--acc);color:var(--onacc);border-radius:999px;padding:3px 13px;font-weight:700;font-size:14px}
+.pill:empty{display:none}
+.lead{opacity:.85;margin:10px 0 34px;font-size:17px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 22px;padding-bottom:30px}
+.box{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:34px 24px 22px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 16px 34px var(--shadow);transition:transform .15s}
+.box:hover{transform:translateY(-3px)}
+.box::before{content:"";position:absolute;inset:-1px -1px auto;height:16px;background:var(--acc);border-radius:20px 20px 0 0}
+.bow{position:absolute;top:-16px;left:50%;width:64px;margin-left:-32px;pointer-events:none}
+.bow svg{display:block;width:100%}
+.c1{fill:var(--acc)}.c2{fill:var(--acch)}
+.cover{position:absolute;inset:0;border-radius:20px;z-index:1}
+.bname{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;margin:6px 34px 4px 0;overflow-wrap:anywhere}
+.bprompt{color:var(--soft);margin:0 0 18px}
+.bstat{margin-top:auto;display:flex;align-items:baseline;gap:8px}
+.bstat b{font-family:Unbounded,sans-serif;font-size:44px;line-height:1;color:var(--acct)}
+.blast{color:var(--soft);font-size:14px;margin:8px 0 0}
+.add{background:transparent;color:var(--on);box-shadow:none;border:3px dashed var(--rule);border-radius:20px;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:250px;padding:24px}
+.add::before{display:none}
+.add:hover{border-color:var(--acc);background:transparent}
+.add svg{width:64px;height:64px;margin-bottom:6px}
+.addp{stroke:var(--onacc)}
+.addt{font-family:Unbounded,sans-serif;font-size:18px}
+.adds{opacity:.75;font-weight:500;font-size:14px}
+#bLimit{opacity:.8;margin:0 0 60px}
+.more{position:absolute;top:22px;right:12px;z-index:3}
+.dots{min-height:40px;width:40px;padding:0;border-radius:12px;background:transparent;color:var(--soft)}
+.dots:hover,.dots[aria-expanded=true]{background:var(--t16);color:var(--ink)}
+.dots svg{width:22px;height:22px;fill:currentColor}
+.menu{position:absolute;right:0;top:44px;min-width:190px;background:var(--paper);color:var(--ink);border-radius:14px;padding:6px;box-shadow:0 14px 40px var(--shadow);border:1px solid var(--line);display:grid}
+.mi{justify-content:flex-start;border-radius:10px;background:transparent;color:inherit;font-weight:500;padding:0 14px;min-height:42px}
+.mi:hover,.mi:focus-visible{background:var(--t16);outline:none}
+.mi.danger{font-weight:700}
+</style>
+  <section id="v-boxes" hidden>
+    <div class="bhead"><h1>Gelen kutuların</h1><span class="pill" id="bCount"></span></div>
+    <p class="lead">Her link ayrı bir kutu. Bir kutuya tıkla, içindeki mesajları oku.</p>
+    <div class="boxes" id="boxGrid"></div>
+    <p id="bLimit" hidden>En fazla 3 link açabilirsin. Yeni bir tane açmak için kutulardan birini sil.</p>
+  </section>
+
+<style>
+.center{display:grid;place-items:center;padding:30px 0 80px;gap:16px}
+.narrow{width:min(560px,100%)}
+.narrow h2{font-size:clamp(24px,4vw,34px);margin:6px 0 10px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.prefix{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;padding-left:14px}
+.prefix span{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;flex:none}
+.prefix input{border:0;padding-left:2px}
+.ok{color:var(--t18);font-size:14px;min-height:1em;margin:8px 0 0}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--on);text-decoration:none;font-weight:700;min-height:44px;margin:4px 0 10px}
+.back:hover{text-decoration:underline}
+.dash{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;padding:0 0 70px}
+.linkcard h2{font-size:clamp(22px,3.4vw,30px);margin:2px 0 4px;overflow-wrap:anywhere}
+.linkcard code{display:block;background:var(--t15);padding:12px 14px;border-radius:12px;overflow-wrap:anywhere;font-size:14px;margin:14px 0}
+.linkcard form{border-top:2px solid var(--line);margin-top:22px;padding-top:4px}
+.delLink{background:transparent;color:var(--danger);padding:0;margin-top:14px;min-height:40px}
+.delLink:hover{text-decoration:underline}
+.inhead{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.inhead h2{font-size:clamp(24px,3.8vw,36px)}
+#msgList{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.msg{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;box-shadow:0 12px 28px var(--shadow);display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc)}
+.msg:nth-child(2n){border-top-color:var(--acc2)}
+.msg .more{top:8px;right:8px}
+.mtext{margin:0 30px 0 0;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.when{margin-top:auto;font-size:13px}
+.empty{border:2px dashed var(--rule);border-radius:18px;padding:24px;font-size:17px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+@media(min-width:900px){.linkcard{position:sticky;top:20px}}
+@media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section id="v-inbox" hidden>
+    <a class="back" href="#">&larr; Kutulara dön</a>
+    <div class="dash">
+      <div class="card linkcard">
+        <p class="muted small" style="margin:0">Bu kutunun linki</p>
+        <h2 id="dName"></h2>
+        <code id="dLink"></code>
+        <div class="row">
+          <button class="btn" id="copyBtn" type="button">Linki kopyala</button>
+          <button class="btn ghost" id="shareBtn" type="button" hidden>Paylaş</button>
+          <a class="btn ghost" id="openLink" href="#">Linki aç</a>
+        </div>
+        <form id="promptForm">
+          <label for="dPrompt">Ziyaretçilere sorun</label>
+          <div class="row" style="flex-wrap:nowrap"><input id="dPrompt" name="dPrompt" maxlength="100"><button class="btn ghost" style="flex:none">Kaydet</button></div>
+          <p class="ok" id="pMsg"></p>
+        </form>
+        <button class="delLink" id="delLinkBtn" type="button">Bu linki sil</button>
+      </div>
+      <div>
+        <div class="inhead"><h2>Mesajlar</h2><span id="dCount" class="pill"></span></div>
+        <div class="empty" id="msgEmpty" hidden><img class="bear ebear" src="img/ayi-uyku.webp" alt="" width="300" height="209"><span id="msgEmptyText">Henüz mesaj yok. Linkini kopyalayıp paylaş, ilk mesaj gelince burada anında görünecek.</span></div>
+        <div id="msgList"></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.own{background:var(--t19);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 6px}
+textarea{resize:vertical;min-height:150px;margin-top:14px;font-size:17px}
+.between{justify-content:space-between;margin-top:12px}
+.who{font-weight:700;color:var(--acct);margin:0}
+.pubcard{border-top:16px solid var(--acc)}
+.peekcard{position:relative;margin-top:90px}
+.peek{position:absolute;right:22px;top:-128px;width:104px}
+.who,.peekcard h2{margin-right:110px}
+@media(max-width:480px){.who,.peekcard h2{margin-right:0}}
+.cbear{margin:-6px auto 6px;width:140px}
+.ebear{width:130px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+  <section id="v-public" class="center" hidden>
+    <div class="card narrow pubcard peekcard" id="pCard">
+      <img class="bear peek" src="img/ayi-kalp.webp" alt="" width="244" height="300">
+      <p class="who">@<span id="pName"></span></p>
+      <h2 id="pPrompt"></h2>
+      <p class="own" id="pOwn" hidden>Bu senin linkin, ziyaretçiler sayfayı böyle görür.</p>
+      <form id="sendForm" novalidate>
+        <label for="pText" class="sr">Mesajın</label>
+        <textarea id="pText" name="pText" rows="5" maxlength="500" placeholder="Buraya yaz…"></textarea>
+        <div class="row between"><span class="muted small">Anonim gönderilir · <span id="pCnt">0</span>/500</span><button class="btn" id="sendBtn">Gönder</button></div>
+        <p class="err" id="pErr"></p>
+      </form>
+    </div>
+    <div class="card narrow pubcard" id="pSent" hidden>
+      <img class="bear cbear" src="img/ayi-sevinc.webp" alt="" width="262" height="300">
+      <h2>Gönderildi!</h2>
+      <p class="muted">Mesajın anonim olarak iletildi. Kimin yazdığı hiçbir yere kaydedilmedi.</p>
+      <div class="row"><button class="btn ghost" id="againBtn" type="button">Bir tane daha yaz</button><a class="btn" href="#">Sen de linkini oluştur</a></div>
+    </div>
+    <div class="card narrow pubcard" id="pNone" hidden>
+      <img class="bear cbear" src="img/ayi-uyku.webp" alt="" width="300" height="209" style="width:170px">
+      <h2>Böyle bir link yok</h2>
+      <p class="muted">Link yanlış yazılmış, silinmiş ya da bu kullanıcı adı henüz alınmamış olabilir.</p>
+      <a class="btn" href="#">Kendi linkini oluştur</a>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:2px solid var(--rule);padding:22px 0 36px;font-size:14px;opacity:.75}
+.modal{position:fixed;inset:0;z-index:50;background:var(--t14);display:grid;place-items:center;padding:16px}
+.modal .card{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;border-top:16px solid var(--acc)}
+.modal h2{font-size:clamp(22px,3.6vw,30px);margin-bottom:8px}
+.mbear{float:right;width:86px;margin:-8px 0 6px 12px}
+.mrow{clear:both;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.btn.red{background:var(--danger);color:#fff}
+.howlist{margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px var(--shadow);max-width:calc(100% - 32px)}
+</style>
+<footer class="wrap">Fısıltı · Mesajlar anonimdir: yazan kişinin adı, hesabı ya da e-postası kaydedilmez.</footer>
+
+<div class="modal" id="mCreate" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mcTitle">
+    <img class="bear mbear" src="img/ayi-cicek.webp" alt="" width="244" height="300">
+    <h2 id="mcTitle">Yeni link</h2>
+    <p class="muted" style="margin:0">Bu isim linkinde görünecek ve sonradan değiştirilemez. <span id="mcLeft"></span></p>
+    <form id="createForm" novalidate>
+      <label for="cName">Kullanıcı adı</label>
+      <div class="prefix"><span id="cPrefix">#u-</span><input id="cName" name="cName" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="yusufmert"></div>
+      <label for="cPrompt">Ziyaretçilere sorun</label>
+      <input id="cPrompt" name="cPrompt" maxlength="100" value="Bana anonim bir şey söyle">
+      <p class="err" id="cErr"></p>
+      <div class="mrow"><button class="btn ghost" type="button" data-close>Vazgeç</button><button class="btn" id="createBtn">Linki oluştur</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="mDelete" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <h2 id="mdTitle">Link silinsin mi?</h2>
+    <p class="muted" id="mdText" style="margin:0"></p>
+    <p class="err" id="mdErr"></p>
+    <div class="mrow"><button class="btn ghost" type="button" data-close>Vazgeç</button><button class="btn red" type="button" id="mdOk">Kalıcı olarak sil</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mHow" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mhTitle">
+    <img class="bear mbear" src="img/ayi-el.webp" alt="" width="242" height="300">
+    <h2 id="mhTitle">Nasıl çalışır?</h2>
+    <ol class="howlist">
+      <li>Google hesabınla giriş yap.</li>
+      <li>Gelen kutularında <b>+</b> ile link aç. En fazla 3 link açabilirsin, her birinin kendi sorusu olur.</li>
+      <li>Kutunun sağ üstündeki <b>…</b> menüsünden linki kopyala ve paylaş.</li>
+      <li>Linke girenler giriş yapmadan sana mesaj bırakır. Yazanın adı, hesabı ya da e-postası kaydedilmez.</li>
+      <li>Kutuya tıklayıp mesajları oku; istemediklerini <b>…</b> menüsünden sil.</li>
+    </ol>
+    <div class="mrow"><button class="btn" type="button" data-close>Anladım</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+// ===== 1) Firebase ayarların =====
+// Firebase konsolundan aldığın değerleri buraya yapıştır (README'de adım adım anlatılıyor).
+// Bu değerler gizli değildir; güvenliği firestore.rules sağlar.
+const firebaseConfig = {
+  apiKey: "AIzaSyBWRNDbEtsw1aWbqXyroUNjBCjkUE5EdQg",
+  authDomain: "fisilti-ca704.firebaseapp.com",
+  projectId: "fisilti-ca704",
+  storageBucket: "fisilti-ca704.firebasestorage.app",
+  messagingSenderId: "1060669186071",
+  appId: "1:1060669186071:web:8739e3f4bad4125ff57c52"
+};
+const SDK = "12.19.0";
+
+// Ayarlar boşken site, tarayıcı içinde çalışan bir önizleme veritabanı kullanır
+// (sadece tasarımı denemek için; veriler başka kimseye gitmez).
+const PREVIEW = !firebaseConfig.apiKey;
+const MAX = 3;                                  // kişi başı en fazla link
+const COOLDOWN = PREVIEW ? 3000 : 15000;        // iki mesaj arası bekleme (ms)
+const NAME_RE = /^[a-z0-9][a-z0-9-]{1,18}[a-z0-9]$/;
+const DEFAULT_PROMPT = "Bana anonim bir şey söyle";
+const BOW = '<svg viewBox="0 0 64 34" aria-hidden="true"><path class="c1" d="M32 18C24 2 6 0 8 12s16 9 24 6zM32 18c8-16 26-18 24-6s-16 9-24 6z"/><path class="c2" d="M29 19l-7 14 6-2 3 3zM35 19l7 14-6-2-3 3z"/><circle class="c2" cx="32" cy="18" r="5"/></svg>';
+const PLUS = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="c1" cx="32" cy="32" r="30"/><path class="addp" d="M32 18v28M18 32h28" stroke-width="6" stroke-linecap="round"/></svg>';
+const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>';
+const GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+// ===== 2) Önizleme veritabanı (localStorage) =====
+function previewBackend() {
+  const KEY = "fisilti_demo_v2";
+  let mem = { users: {}, messages: {}, session: null };
+  const load = () => { const raw = store.get(KEY); if (raw) { try { return JSON.parse(raw); } catch {} } return mem; };
+  const subs = new Set();
+  let authCb = () => {};
+  const fire = () => subs.forEach(f => f());
+  const save = d => { mem = d; store.set(KEY, JSON.stringify(d)); fire(); };
+  const cur = () => { const d = load(); return d.session ? { uid: d.session, name: "Test kullanıcısı", email: "test@ornek.com", photo: "" } : null; };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  addEventListener("storage", e => { if (e.key === KEY) { fire(); authCb(cur()); } });
+  return {
+    onAuth(cb) { authCb = cb; setTimeout(() => cb(cur()), 0); },
+    async signIn() { const d = load(); d.session = "test-user"; save(d); authCb(cur()); },
+    async signOut() { const d = load(); d.session = null; save(d); authCb(null); },
+    async getProfile(name) { await wait(120); const u = load().users[name]; return u && u.active ? { username: name, uid: u.uid, prompt: u.prompt } : null; },
+    async listMyLinks(uid) {
+      return Object.entries(load().users).filter(([, u]) => u.uid === uid && u.active)
+        .map(([username, u]) => ({ username, slot: u.slot, prompt: u.prompt })).sort((a, b) => a.slot - b.slot);
+    },
+    async createLink(name, prompt) {
+      const d = load();
+      if (d.users[name]) throw new Error("taken");
+      const used = Object.values(d.users).filter(u => u.uid === d.session && u.active).map(u => u.slot);
+      const slot = [0, 1, 2].find(s => !used.includes(s));
+      if (slot == null) throw new Error("limit");
+      d.users[name] = { uid: d.session, slot, prompt, createdAt: Date.now(), active: true };
+      save(d);
+    },
+    async deleteLink(name) { await wait(250); const d = load(); if (d.users[name]) d.users[name].active = false; delete d.messages[name]; save(d); },
+    async updatePrompt(name, prompt) { const d = load(); d.users[name].prompt = prompt; save(d); },
+    async sendMessage(name, text) {
+      await wait(200);
+      const d = load();
+      if (!d.users[name] || !d.users[name].active) throw new Error("missing");
+      (d.messages[name] ||= []).push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, createdAt: Date.now() });
+      save(d);
+    },
+    watchMessages(name, cb) {
+      const f = () => cb((load().messages[name] || []).slice().sort((a, b) => b.createdAt - a.createdAt).map(m => ({ ...m, createdAt: new Date(m.createdAt) })));
+      subs.add(f); f();
+      return () => subs.delete(f);
+    },
+    watchSummary(name, cb) { return this.watchMessages(name, l => cb({ count: l.length, last: l[0] ? l[0].createdAt : null })); },
+    async deleteMessage(name, id) { const d = load(); d.messages[name] = (d.messages[name] || []).filter(m => m.id !== id); save(d); }
+  };
+}
+
+// ===== 3) Firebase (gerçek kullanım: Google girişi + Firestore) =====
+async function firebaseBackend() {
+  const base = `https://www.gstatic.com/firebasejs/${SDK}/`;
+  const [appMod, A, F] = await Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]);
+  const app = appMod.initializeApp(firebaseConfig);
+  const auth = A.getAuth(app);
+  auth.languageCode = "tr";                          // Google giriş ekranı Türkçe açılsın
+  const db = F.getFirestore(app);
+  const uRef = name => F.doc(db, "usernames", name);
+  A.getRedirectResult(auth).catch(e => { console.error(e); showLoginError(e); });
+  return {
+    onAuth(cb) {
+      A.onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, name: u.displayName || "", email: u.email || "", photo: u.photoURL || "" } : null));
+    },
+    async signIn() {
+      const p = new A.GoogleAuthProvider();
+      p.setCustomParameters({ prompt: "select_account" });   // her seferinde hesap seçtirsin
+      try { await A.signInWithPopup(auth, p); }
+      catch (e) {
+        // Açılır pencere engellendiyse yönlendirmeyle dene. Bu yalnızca authDomain sitenin kendi
+        // adresiyse çalışır; değilse tarayıcılar girişi sessizce düşürür, o yüzden hata gösterilir.
+        if (e.code === "auth/popup-blocked" && firebaseConfig.authDomain === location.host) {
+          await A.signInWithRedirect(auth, p); return;
+        }
+        throw e;
+      }
+    },
+    signOut() { return A.signOut(auth); },
+    async getProfile(name) {
+      const s = await F.getDoc(uRef(name));
+      return s.exists() && s.data().active ? { username: name, ...s.data() } : null;
+    },
+    async listMyLinks(uid) {
+      const s = await F.getDocs(F.query(F.collection(db, "slots"), F.where("uid", "==", uid)));
+      const out = await Promise.all(s.docs.map(async d => {
+        const { name, slot } = d.data();
+        const u = await F.getDoc(uRef(name));
+        return u.exists() && u.data().active ? { username: name, slot, prompt: u.data().prompt } : null;
+      }));
+      return out.filter(Boolean).sort((a, b) => a.slot - b.slot);
+    },
+    async createLink(name, prompt, usedSlots) {
+      const uid = auth.currentUser.uid;
+      const slot = [0, 1, 2].find(s => !usedSlots.includes(s));
+      if (slot == null) throw new Error("limit");
+      await F.runTransaction(db, async tx => {
+        const s = await tx.get(uRef(name));
+        if (s.exists()) throw new Error("taken");
+        tx.set(uRef(name), { uid, slot, prompt, createdAt: F.serverTimestamp(), active: true });
+        tx.set(F.doc(db, "slots", uid + "_" + slot), { name, uid, slot });
+      });
+    },
+    async deleteLink(name, slot) {
+      const uid = auth.currentUser.uid;
+      const col = F.collection(db, "usernames", name, "messages");
+      for (;;) {                                   // önce tüm mesajları sil
+        const s = await F.getDocs(F.query(col, F.limit(400)));
+        if (s.empty) break;
+        const b = F.writeBatch(db);
+        s.docs.forEach(d => b.delete(d.ref));
+        await b.commit();
+      }
+      const b = F.writeBatch(db);                  // sonra linki kapat, hakkı geri ver
+      b.update(uRef(name), { active: false });
+      b.delete(F.doc(db, "slots", uid + "_" + slot));
+      await b.commit();
+    },
+    updatePrompt(name, prompt) { return F.updateDoc(uRef(name), { prompt }); },
+    sendMessage(name, text) {
+      return F.addDoc(F.collection(db, "usernames", name, "messages"), { text, createdAt: F.serverTimestamp() });
+    },
+    watchMessages(name, cb) {
+      const q = F.query(F.collection(db, "usernames", name, "messages"), F.orderBy("createdAt", "desc"), F.limit(200));
+      return F.onSnapshot(q,
+        snap => cb(snap.docs.map(d => { const x = d.data({ serverTimestamps: "estimate" }); return { id: d.id, text: x.text, createdAt: x.createdAt ? x.createdAt.toDate() : new Date() }; })),
+        err => cb(null, err));
+    },
+    // Kutu kartı için: tüm mesajları indirmek yerine son mesajı dinler, sayıyı sunucuya saydırır (ücretsiz okuma kotasını korur)
+    watchSummary(name, cb) {
+      const col = F.collection(db, "usernames", name, "messages");
+      let on = true, turn = 0;
+      const stop = F.onSnapshot(F.query(col, F.orderBy("createdAt", "desc"), F.limit(1)), async snap => {
+        const t = ++turn;
+        try {
+          const n = (await F.getCountFromServer(col)).data().count;
+          if (!on || t !== turn) return;
+          const x = snap.docs[0] && snap.docs[0].data({ serverTimestamps: "estimate" });
+          cb({ count: n, last: x && x.createdAt ? x.createdAt.toDate() : null });
+        } catch (e) { if (on) cb(null, e); }
+      }, e => cb(null, e));
+      return () => { on = false; stop(); };
+    },
+    deleteMessage(name, id) { return F.deleteDoc(F.doc(db, "usernames", name, "messages", id)); }
+  };
+}
+
+// ===== 4) Uygulama =====
+let api, me = null, authReady = false, myLinks = [], cur = null, unsubs = [], routeTok = 0, pubName = null, pubProf = null, openMenu = null, pendingDelete = null;
+const VIEWS = ["v-loading", "v-landing", "v-boxes", "v-inbox", "v-public"];
+const show = v => VIEWS.forEach(id => { $(id).hidden = id !== v; });
+const linkFor = name => location.origin + location.pathname + "#u-" + name;
+const msgCards = new Map();
+const EMPTY_TEXT = $("msgEmptyText").textContent;
+
+function fail(e) {
+  console.error(e);
+  $("v-loading").textContent = "Bir şeyler ters gitti: " + (e && e.message ? e.message : e);
+  show("v-loading");
+}
+
+function ago(d) {
+  const s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+  if (s < 60) return "az önce";
+  const m = s / 60; if (m < 60) return Math.floor(m) + " dk önce";
+  const h = m / 60; if (h < 24) return Math.floor(h) + " saat önce";
+  const g = h / 24; if (g < 7) return Math.floor(g) + " gün önce";
+  return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+const TR = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
+const slug = v => v.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, c => TR[c]).replace(/[\s_.]+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 20);
+
+let toastT;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = el("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    ta.remove(); return ok;
+  }
+}
+
+// --- Google ile giriş ---
+function loginMessage(e) {
+  const c = (e && e.code) || "";
+  if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
+  if (c === "auth/unauthorized-domain") return "Bu alan adı Firebase'de yetkili değil. Firebase → Authentication → Settings → Authorized domains listesine ekle.";
+  if (c === "auth/operation-not-allowed") return "Firebase'de Google ile giriş açık değil. Authentication → Sign-in method → Google'ı etkinleştir.";
+  if (c === "auth/network-request-failed") return "İnternet bağlantısı yok gibi görünüyor, tekrar dene.";
+  if (c === "auth/popup-blocked") return "Tarayıcı giriş penceresini engelledi. Bu site için açılır pencerelere izin verip tekrar dene.";
+  if (c === "inapp") return "Google, uygulama içi tarayıcılarda girişe izin vermiyor. Sayfayı Safari ya da Chrome'da aç.";
+  if (c === "file") return "Google girişi dosyayı çift tıklayıp açınca çalışmaz. Siteyi yayınladığın adresten ya da localhost'tan aç.";
+  return "Giriş yapılamadı, tekrar dene.";
+}
+function showLoginError(e) { const m = loginMessage(e); $("lErr").textContent = m; $("dErr").textContent = m; }
+async function doLogin() {
+  $("lErr").textContent = ""; $("dErr").textContent = "";
+  if (!PREVIEW && location.protocol === "file:") return showLoginError({ code: "file" });
+  if (!PREVIEW && /Instagram|FBAN|FBAV/.test(navigator.userAgent)) return showLoginError({ code: "inapp" });
+  try { await api.signIn(); closeDrawer(); } catch (e) { console.error(e); showLoginError(e); }
+}
+for (const id of ["loginBtn", "dLogin"]) {
+  $(id).innerHTML = GLOGO;
+  $(id).append(document.createTextNode("Google ile giriş yap"));
+  $(id).addEventListener("click", doLogin);
+}
+
+// --- sol menü (3 çizgi) ---
+function openDrawer() {
+  closeMenu();
+  $("drawer").hidden = false; $("scrim").hidden = false;
+  $("menuBtn").setAttribute("aria-expanded", "true");
+  renderDrawer();
+  $("menuClose").focus();
+}
+function closeDrawer() {
+  if ($("drawer").hidden) return;
+  $("drawer").hidden = true; $("scrim").hidden = true;
+  $("menuBtn").setAttribute("aria-expanded", "false");
+}
+$("menuBtn").addEventListener("click", e => { e.stopPropagation(); $("drawer").hidden ? openDrawer() : closeDrawer(); });
+$("menuClose").addEventListener("click", closeDrawer);
+$("scrim").addEventListener("click", closeDrawer);
+$("drawer").addEventListener("click", e => { e.stopPropagation(); if (e.target.closest("a[href^='#']")) closeDrawer(); });
+
+async function renderDrawer() {
+  $("dUser").hidden = !me; $("dIn").hidden = !me; $("dOut").hidden = !!me; $("dLogout").hidden = !me;
+  if (!me) return;
+  $("dUname").textContent = me.name || "Hesabım";
+  $("dMail").textContent = me.email || "";
+  const av = $("dAvatar"); av.textContent = "";
+  if (me.photo && me.photo.startsWith("https://")) {
+    const img = el("img"); img.alt = ""; img.referrerPolicy = "no-referrer"; img.src = me.photo;
+    img.onerror = () => { av.textContent = (me.name || "?").charAt(0).toLocaleUpperCase("tr"); };
+    av.append(img);
+  } else av.textContent = (me.name || "?").charAt(0).toLocaleUpperCase("tr");
+  const box = $("dLinks"); box.textContent = "";
+  box.append(el("p", "dempty", "Yükleniyor…"));
+  try { myLinks = await api.listMyLinks(me.uid); } catch (e) { console.error(e); }
+  box.textContent = "";
+  $("dLeft").textContent = myLinks.length + "/" + MAX;
+  $("dNew").disabled = myLinks.length >= MAX;
+  if (!myLinks.length) { box.append(el("p", "dempty", "Henüz linkin yok.")); return; }
+  for (const L of myLinks) { const a = el("a", "ditem", "@" + L.username); a.href = "#kutu-" + L.username; box.append(a); }
+}
+$("dNew").addEventListener("click", () => { closeDrawer(); openCreate(); });
+$("dHow").addEventListener("click", () => { closeDrawer(); openModal("mHow"); });
+$("dLogout").addEventListener("click", async () => {
+  closeDrawer();
+  try { await api.signOut(); location.hash = ""; toast("Çıkış yapıldı"); } catch (e) { fail(e); }
+});
+
+// --- "..." menüsü ---
+function closeMenu() {
+  if (!openMenu) return;
+  openMenu.menu.hidden = true; openMenu.btn.setAttribute("aria-expanded", "false"); openMenu = null;
+}
+function makeMenu(items, label) {
+  const wrap = el("div", "more");
+  const btn = el("button", "dots"); btn.type = "button";
+  btn.setAttribute("aria-label", label); btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = DOTS;
+  const menu = el("div", "menu"); menu.setAttribute("role", "menu"); menu.hidden = true;
+  for (const it of items) {
+    const b = el("button", it.danger ? "mi danger" : "mi", it.label); b.type = "button"; b.setAttribute("role", "menuitem");
+    b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); closeMenu(); it.run(); });
+    menu.append(b);
+  }
+  btn.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const wasOpen = openMenu && openMenu.menu === menu;
+    closeMenu();
+    if (!wasOpen) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); openMenu = { menu, btn }; menu.firstChild.focus(); }
+  });
+  wrap.append(btn, menu);
+  return wrap;
+}
+
+// --- modallar ---
+function openModal(id) { $(id).hidden = false; const b = $(id).querySelector("[data-close]"); if (b) b.focus(); }
+function closeModals() { for (const id of ["mCreate", "mDelete", "mHow"]) $(id).hidden = true; pendingDelete = null; }
+document.querySelectorAll(".modal").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m || e.target.hasAttribute("data-close")) closeModals(); });
+});
+document.addEventListener("click", closeMenu);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeMenu(); closeModals(); closeDrawer(); } });
+
+function openCreate() {
+  if (!me) { openDrawer(); return; }
+  if (myLinks.length >= MAX) { toast("En fazla " + MAX + " link açabilirsin."); return; }
+  $("createForm").reset(); $("cErr").textContent = "";
+  $("cPrefix").textContent = (location.host || "") + location.pathname + "#u-";
+  $("mcLeft").textContent = (MAX - myLinks.length) + " link hakkın kaldı.";
+  $("mCreate").hidden = false;
+  $("cName").focus();
+}
+
+function askDelete(link, count) {
+  pendingDelete = link;
+  $("mdText").textContent = "@" + link.username + " linki" + (count ? " ve içindeki " + count + " mesaj" : "") +
+    " kalıcı olarak silinecek. Bu kullanıcı adı bir daha kullanılamaz, ama link hakkın geri gelir.";
+  $("mdErr").textContent = "";
+  $("mDelete").hidden = false;
+  $("mdOk").focus();
+}
+
+// --- sayfalar ---
+function route() {
+  unsubs.forEach(f => f()); unsubs = [];
+  closeMenu();
+  const h = location.hash;
+  let m;
+  if ((m = h.match(/^#u-([a-z0-9-]{3,20})$/))) return showPublic(m[1]);
+  if ((m = h.match(/^#kutu-([a-z0-9-]{3,20})$/))) return showInbox(m[1]);
+  return showBoxes();
+}
+
+async function loadLinks(tok) {
+  myLinks = await api.listMyLinks(me.uid);
+  return tok === routeTok;
+}
+
+async function showBoxes() {
+  const tok = ++routeTok;
+  if (!authReady) return show("v-loading");
+  if (!me) return show("v-landing");
+  show("v-loading");
+  try { if (!(await loadLinks(tok))) return; } catch (e) { if (tok === routeTok) fail(e); return; }
+  const g = $("boxGrid"); g.textContent = "";
+  $("bCount").textContent = myLinks.length + "/" + MAX + " link";
+  for (const L of myLinks) {
+    const b = boxCard(L);
+    g.append(b.el);
+    unsubs.push(api.watchSummary(L.username, b.update));
+  }
+  if (myLinks.length < MAX) {
+    const add = el("button", "box add"); add.type = "button";
+    add.innerHTML = PLUS;
+    add.append(el("span", "addt", myLinks.length ? "Yeni link" : "İlk linkini oluştur"),
+               el("span", "adds", (MAX - myLinks.length) + " hakkın kaldı"));
+    add.addEventListener("click", openCreate);
+    g.append(add);
+  }
+  $("bLimit").hidden = myLinks.length < MAX;
+  show("v-boxes");
+}
+
+function boxCard(L) {
+  let count = 0;
+  const c = el("article", "box");
+  const bow = el("span", "bow"); bow.innerHTML = BOW;
+  const cover = el("a", "cover"); cover.href = "#kutu-" + L.username;
+  cover.setAttribute("aria-label", "@" + L.username + " kutusunu aç");
+  const num = el("b", null, "0");
+  const stat = el("div", "bstat"); stat.append(num, el("span", null, "mesaj"));
+  const last = el("p", "blast", "Yükleniyor…");
+  c.append(bow,
+    el("p", "bname", "@" + L.username),
+    el("p", "bprompt", L.prompt || DEFAULT_PROMPT),
+    stat, last, cover,
+    makeMenu([
+      { label: "Mesajları gör", run: () => { location.hash = "kutu-" + L.username; } },
+      { label: "Linki kopyala", run: async () => toast((await copyText(linkFor(L.username))) ? "Link kopyalandı" : "Kopyalanamadı") },
+      { label: "Linki aç", run: () => { location.hash = "u-" + L.username; } },
+      { label: "Sil", danger: true, run: () => askDelete(L, count) }
+    ], "@" + L.username + " için seçenekler"));
+  return {
+    el: c,
+    update(sum, err) {
+      if (err) { last.textContent = "Mesajlar yüklenemedi"; return; }
+      count = sum.count;
+      num.textContent = String(count);
+      last.textContent = count ? (sum.last ? "Son mesaj " + ago(sum.last) : "") : "Henüz mesaj yok";
+    }
+  };
+}
+
+async function showInbox(name) {
+  const tok = ++routeTok;
+  if (!authReady) return show("v-loading");
+  if (!me) { location.hash = ""; return; }
+  show("v-loading");
+  try { if (!(await loadLinks(tok))) return; } catch (e) { if (tok === routeTok) fail(e); return; }
+  cur = myLinks.find(x => x.username === name);
+  if (!cur) { location.hash = ""; return; }
+  $("dName").textContent = "@" + cur.username;
+  $("dLink").textContent = linkFor(cur.username);
+  $("openLink").href = "#u-" + cur.username;
+  $("dPrompt").value = cur.prompt || DEFAULT_PROMPT;
+  $("pMsg").textContent = ""; $("dCount").textContent = "";
+  $("msgEmptyText").textContent = EMPTY_TEXT;
+  msgCards.clear(); $("msgList").textContent = ""; $("msgEmpty").hidden = true;
+  show("v-inbox");
+  unsubs.push(api.watchMessages(cur.username, renderMsgs));
+}
+
+function msgCard(m) {
+  const c = el("article", "msg");
+  c.append(
+    makeMenu([
+      { label: "Metni kopyala", run: async () => toast((await copyText(m.text)) ? "Mesaj kopyalandı" : "Kopyalanamadı") },
+      { label: "Sil", danger: true, run: async () => {
+          try { await api.deleteMessage(cur.username, m.id); toast("Mesaj silindi"); }
+          catch (e) { console.error(e); toast("Silinemedi"); } } }
+    ], "Mesaj seçenekleri"),
+    el("p", "mtext", m.text),
+    el("span", "when muted"));
+  return c;
+}
+
+function renderMsgs(list, err) {
+  const box = $("msgList");
+  if (err) { $("msgEmpty").hidden = false; $("msgEmptyText").textContent = "Mesajlar yüklenemedi: " + err.message; return; }
+  $("dCount").textContent = list.length ? list.length + " mesaj" : "";
+  $("msgEmpty").hidden = list.length > 0;
+  const ids = new Set(list.map(m => m.id));
+  for (const [id, c] of msgCards) if (!ids.has(id)) { c.remove(); msgCards.delete(id); }
+  list.forEach((m, i) => {
+    let c = msgCards.get(m.id);
+    if (!c) { c = msgCard(m); msgCards.set(m.id, c); }
+    c.querySelector(".when").textContent = ago(m.createdAt);
+    if (box.children[i] !== c) box.insertBefore(c, box.children[i] || null);
+  });
+}
+
+async function showPublic(name) {
+  const tok = ++routeTok;
+  show("v-loading");
+  let prof;
+  try { prof = await api.getProfile(name); } catch (e) { if (tok === routeTok) fail(e); return; }
+  if (tok !== routeTok) return;
+  if (pubName !== name) { $("pText").value = ""; $("pCnt").textContent = "0"; }   // başka birine yazılan taslak karışmasın
+  pubName = name; pubProf = prof;
+  $("pCard").hidden = !prof; $("pSent").hidden = true; $("pNone").hidden = !!prof;
+  if (prof) {
+    $("pName").textContent = name;
+    $("pPrompt").textContent = prof.prompt || DEFAULT_PROMPT;
+    $("pErr").textContent = "";
+    updateOwn();
+  }
+  show("v-public");
+}
+const updateOwn = () => { $("pOwn").hidden = !(pubProf && me && pubProf.uid === me.uid); };
+
+// --- olaylar ---
+$("cName").addEventListener("input", e => { const v = slug(e.target.value); if (v !== e.target.value) e.target.value = v; });
+
+$("createForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("cName").value.replace(/^-+|-+$/g, "");
+  const prompt = $("cPrompt").value.trim().slice(0, 100) || DEFAULT_PROMPT;
+  const err = $("cErr"); err.textContent = "";
+  if (!NAME_RE.test(name)) { err.textContent = "Kullanıcı adı 3–20 karakter olmalı; küçük harf, rakam ve tire kullanabilirsin (başta ve sonda tire olmaz)."; return; }
+  const b = $("createBtn"); b.disabled = true;
+  try {
+    await api.createLink(name, prompt, myLinks.map(l => l.slot));
+    closeModals(); toast("@" + name + " hazır");
+    if (location.hash) location.hash = ""; else route();
+  } catch (ex) {
+    console.error(ex);
+    err.textContent = ex.message === "taken" ? "Bu isim alınmış, başka bir tane dene."
+      : ex.message === "limit" ? "En fazla " + MAX + " link açabilirsin." : "Link oluşturulamadı. İsim alınmış olabilir, başka bir tane dene.";
+  } finally { b.disabled = false; }
+});
+
+$("mdOk").addEventListener("click", async () => {
+  const L = pendingDelete; if (!L) return;
+  const b = $("mdOk"); b.disabled = true; b.textContent = "Siliniyor…";
+  try {
+    await api.deleteLink(L.username, L.slot);
+    closeModals(); toast("@" + L.username + " silindi");
+    if (location.hash === "#kutu-" + L.username) location.hash = ""; else route();
+  } catch (e) { console.error(e); $("mdErr").textContent = "Silinemedi, tekrar dene."; }
+  finally { b.disabled = false; b.textContent = "Kalıcı olarak sil"; }
+});
+
+$("delLinkBtn").addEventListener("click", () => { if (cur) askDelete(cur, msgCards.size); });
+
+$("promptForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const p = $("dPrompt").value.trim().slice(0, 100) || DEFAULT_PROMPT;
+  try { await api.updatePrompt(cur.username, p); cur.prompt = p; $("dPrompt").value = p; $("pMsg").textContent = "Kaydedildi."; setTimeout(() => { $("pMsg").textContent = ""; }, 2000); }
+  catch (ex) { console.error(ex); $("pMsg").textContent = "Kaydedilemedi."; }
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  const b = $("copyBtn");
+  b.textContent = (await copyText($("dLink").textContent)) ? "Kopyalandı!" : "Kopyalanamadı";
+  setTimeout(() => { b.textContent = "Linki kopyala"; }, 2000);
+});
+
+$("shareBtn").addEventListener("click", async () => {
+  try { await navigator.share({ title: "Bana anonim mesaj gönder", url: $("dLink").textContent }); } catch {}
+});
+
+$("pText").addEventListener("input", e => { $("pCnt").textContent = e.target.value.length; });
+
+$("sendForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = $("pText").value.trim(), err = $("pErr");
+  err.textContent = "";
+  if (!text) { err.textContent = "Önce bir şey yaz."; return; }
+  if (!navigator.onLine) { err.textContent = "İnternet bağlantın yok, bağlanınca tekrar dene."; return; }
+  const left = COOLDOWN - (Date.now() - (+store.get("fisilti_last") || 0));
+  if (left > 0) { err.textContent = `Çok hızlı gönderiyorsun. ${Math.ceil(left / 1000)} saniye sonra tekrar dene.`; return; }
+  const b = $("sendBtn"); b.disabled = true; b.textContent = "Gönderiliyor…";
+  try {
+    await api.sendMessage(pubName, text.slice(0, 500));
+    store.set("fisilti_last", String(Date.now()));
+    $("pText").value = ""; $("pCnt").textContent = "0";
+    $("pCard").hidden = true; $("pSent").hidden = false;
+  } catch (ex) { console.error(ex); err.textContent = "Gönderilemedi, birazdan tekrar dene."; }
+  finally { b.disabled = false; b.textContent = "Gönder"; }
+});
+
+$("againBtn").addEventListener("click", () => { $("pSent").hidden = true; $("pCard").hidden = false; $("pText").focus(); });
+
+// --- karanlık / aydınlık mod ---
+// Seçim kendi "data-mode" ayarında tutulur; sayfayı gömen bir pencere "data-theme"yı değiştirse de anahtar çalışır.
+const root = document.documentElement;
+const darkMq = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => { const cs = getComputedStyle(root).colorScheme.trim(); return cs === "dark" || (cs.includes("light dark") && darkMq.matches); };
+const syncTheme = () => $("themeBtn").setAttribute("aria-checked", String(isDark()));
+$("themeBtn").addEventListener("click", () => {
+  const t = isDark() ? "light" : "dark";
+  root.dataset.mode = t; store.set("fisilti_theme", t); syncTheme();
+});
+darkMq.addEventListener("change", syncTheme);
+new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+syncTheme();
+
+// --- başlat ---
+(async () => {
+  if (navigator.share && !PREVIEW) $("shareBtn").hidden = false;
+  try { api = PREVIEW ? previewBackend() : await firebaseBackend(); }
+  catch (e) { return fail(new Error("Firebase yüklenemedi (" + e.message + ")")); }
+  api.onAuth(u => {
+    const changed = !authReady || (u && u.uid) !== (me && me.uid);
+    me = u; authReady = true;
+    if (!$("drawer").hidden) renderDrawer();
+    if (!changed) return;
+    if (location.hash.startsWith("#u-")) updateOwn(); else route();
+  });
+  addEventListener("hashchange", route);
+  route();
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

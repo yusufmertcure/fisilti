@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userDoc(name) { return /databases/$(database)/documents/usernames/$(name); }
+    function slotDoc(uid, slot) { return /databases/$(database)/documents/slots/$(uid + '_' + string(slot)); }
+
+    // slots/{uid_0|1|2} -> { name, uid, slot }
+    // Her hesabın yalnızca 3 slotu var: 3 link sınırını bu sağlar.
+    match /slots/{sid} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'uid', 'slot'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.slot is int
+        && sid == request.auth.uid + '_' + string(request.resource.data.slot)
+        && !exists(userDoc(request.resource.data.name))            // link aynı işlemde yeni oluşturuluyor olmalı
+        && getAfter(userDoc(request.resource.data.name)).data.uid == request.auth.uid
+        && getAfter(userDoc(request.resource.data.name)).data.slot == request.resource.data.slot
+        && getAfter(userDoc(request.resource.data.name)).data.active == true;
+
+      // slot ancak link kapatılırken (active:false) boşaltılabilir
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && getAfter(userDoc(resource.data.name)).data.active == false;
+
+      allow update: if false;
+    }
+
+    // usernames/{name} -> { uid, slot, prompt, createdAt, active }
+    match /usernames/{name} {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if signedIn()
+        && name.matches('[a-z0-9][a-z0-9-]{1,18}[a-z0-9]')
+        && request.resource.data.keys().hasOnly(['uid', 'slot', 'prompt', 'createdAt', 'active'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.slot is int
+        && request.resource.data.slot >= 0
+        && request.resource.data.slot <= 2
+        && request.resource.data.active == true
+        && request.resource.data.prompt is string
+        && request.resource.data.prompt.size() <= 100
+        && request.resource.data.createdAt == request.time
+        && !exists(slotDoc(request.auth.uid, request.resource.data.slot))
+        && getAfter(slotDoc(request.auth.uid, request.resource.data.slot)).data.name == name;
+
+      allow update: if signedIn() && resource.data.uid == request.auth.uid && (
+          // sorusunu değiştirme
+          (resource.data.active == true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prompt'])
+            && request.resource.data.prompt is string
+            && request.resource.data.prompt.size() <= 100)
+          ||
+          // linki silme (kapatma) + slotu aynı işlemde boşaltma
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+            && request.resource.data.active == false
+            && !existsAfter(slotDoc(request.auth.uid, resource.data.slot)))
+        );
+
+      // Doküman gerçekten silinmez, active:false olur. Böylece silinen bir isim
+      // başkası tarafından alınıp eski mesajlara erişilemez.
+      allow delete: if false;
+
+      // usernames/{name}/messages/{id} -> { text, createdAt }
+      match /messages/{msgId} {
+        // herkes (giriş yapmadan) mesaj bırakabilir; kimlik bilgisi saklanmaz
+        allow create: if request.resource.data.keys().hasOnly(['text', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time
+          && get(userDoc(name)).data.active == true;
+
+        // mesajları sadece link sahibi okuyup silebilir
+        allow read, delete: if signedIn()
+          && get(userDoc(name)).data.uid == request.auth.uid;
+
+        allow update: if false;
+      }
+    }
+  }
+}
