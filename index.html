@@ -108,6 +108,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
     <button class="ditem" id="dFb" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9.5h8M8 12.5h5"/></svg>Şikâyet ve öneri</button>
     <button class="ditem" type="button" data-open="mPriv"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Gizlilik</button>
     <button class="ditem danger" id="dLogout" type="button" hidden><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Çıkış yap</button>
+    <button class="ditem danger" id="dDelAcc" type="button" hidden><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Hesabımı sil</button>
     <p class="small muted">Mesajlar anonimdir: yazanın adı, hesabı ya da e-postası kaydedilmez.</p>
   </div>
 </nav>
@@ -359,6 +360,15 @@ select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--
   </div>
 </div>
 
+<div class="modal" id="mAcc" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="maTitle">
+    <h2 id="maTitle">Hesabın silinsin mi?</h2>
+    <p class="muted" style="margin:0">Bütün linklerin, gelen mesajların ve giriş bilgilerin kalıcı olarak silinir. Geri alınamaz ve kullanıcı adların bir daha kullanılamaz. Güvenlik için Google ile bir kez daha giriş yapman istenecek.</p>
+    <p class="err" id="maErr" role="alert"></p>
+    <div class="mrow"><button class="btn ghost" type="button" data-close>Vazgeç</button><button class="btn red" type="button" id="maOk">Hesabımı kalıcı olarak sil</button></div>
+  </div>
+</div>
+
 <div class="modal" id="mPriv" hidden>
   <div class="card priv" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
     <h2 id="mpTitle">Gizlilik</h2>
@@ -376,7 +386,9 @@ select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--
     <h3>Nerede saklanır?</h3>
     <p>Linkler ve mesajlar Google Firebase'in Avrupa'daki veritabanında, giriş bilgileri Google'ın sunucularında durur. Site GitHub Pages'te yayınlanır, yazı tipleri Google Fonts'tan gelir. Bu hizmetler IP adresi gibi teknik kayıtlar tutabilir. Reklam ya da ziyaretçi takibi yoktur. Tema seçimin ve son gönderme zamanın tarayıcında saklanır.</p>
     <h3>Nasıl sildirilir?</h3>
-    <p>Mesajları ve linklerini "…" menüsünden kendin silebilirsin. Silinen linkin mesajları da silinir, yalnızca kullanıcı adı tekrar alınmasın diye kapalı olarak kalır. Hesabının tamamen silinmesi için <button class="linkb" type="button" id="privFb">bize yaz</button> ve giriş yaptığın e-postayı ekle.</p>
+    <p>Mesajları ve linklerini "…" menüsünden kendin silebilirsin. Menüdeki "Hesabımı sil" ise bütün linklerini, gelen mesajlarını ve giriş bilgilerini (ad, e-posta, fotoğraf) siler. Google'ın yedeklerinden silinmesi zaman alabilir.</p>
+    <p style="margin-top:10px">Silinen kullanıcı adları başkası tarafından alınmasın diye kapalı olarak kalır; yanında yalnızca açılış zamanı ve rastgele bir hesap numarası durur.</p>
+    <p style="margin-top:10px">Başkasına gönderdiğin anonim mesajları, kimin yazdığını kaydetmediğimiz için bulamayız; mesajı alan kişi silebilir. Verilerinle ilgili başka bir isteğin varsa <button class="linkb" type="button" id="privFb">bize yaz</button>.</p>
     <div class="mrow"><button class="btn" type="button" data-close>Kapat</button></div>
   </div>
 </div>
@@ -465,6 +477,11 @@ function previewBackend() {
       save(d);
     },
     async deleteLink(name) { await wait(250); const d = load(); if (d.users[name]) d.users[name].active = false; delete d.messages[name]; save(d); },
+    async deleteAccount() {
+      await wait(400); const d = load();
+      for (const [n, u] of Object.entries(d.users)) if (u.uid === d.session && u.active) { u.active = false; u.prompt = ""; delete d.messages[n]; }
+      d.session = null; save(d); authCb(null);
+    },
     async updatePrompt(name, prompt) { const d = load(); d.users[name].prompt = prompt; save(d); },
     async sendMessage(name, text) {
       await wait(200);
@@ -540,20 +557,33 @@ async function firebaseBackend() {
         tx.set(F.doc(db, "slots", uid + "_" + slot), { name, uid, slot });
       });
     },
-    async deleteLink(name, slot) {
-      const uid = auth.currentUser.uid;
+    async clearMessages(name) {
       const col = F.collection(db, "usernames", name, "messages");
-      for (;;) {                                   // önce tüm mesajları sil
+      for (;;) {
         const s = await F.getDocs(F.query(col, F.limit(400)));
         if (s.empty) break;
         const b = F.writeBatch(db);
         s.docs.forEach(d => b.delete(d.ref));
         await b.commit();
       }
+    },
+    // Hesabı siler: önce kimliği yeniden doğrular, sonra linkleri ve mesajları, en son giriş kaydını siler
+    async deleteAccount() {
+      const user = auth.currentUser, p = new A.GoogleAuthProvider();
+      if (user.email) p.setCustomParameters({ login_hint: user.email });
+      await A.reauthenticateWithPopup(user, p);
+      const s = await F.getDocs(F.query(F.collection(db, "slots"), F.where("uid", "==", user.uid)));
+      for (const d of s.docs) await this.deleteLink(d.data().name, d.data().slot);
+      await A.deleteUser(user);
+    },
+    async deleteLink(name, slot) {
+      const uid = auth.currentUser.uid;
+      await this.clearMessages(name);              // önce tüm mesajları sil
       const b = F.writeBatch(db);                  // sonra linki kapat, hakkı geri ver
-      b.update(uRef(name), { active: false });
+      b.update(uRef(name), { active: false, prompt: "" });
       b.delete(F.doc(db, "slots", uid + "_" + slot));
       await b.commit();
+      await this.clearMessages(name);              // kapanırken araya giren mesaj kaldıysa onu da sil
     },
     updatePrompt(name, prompt) { return F.updateDoc(uRef(name), { prompt }); },
     sendMessage(name, text) {
@@ -637,6 +667,7 @@ function loginMessage(e) {
   if (c === "auth/network-request-failed") return "İnternet bağlantısı yok gibi görünüyor, tekrar dene.";
   if (c === "auth/popup-blocked") return "Tarayıcı giriş penceresini engelledi. Bu site için açılır pencerelere izin verip tekrar dene.";
   if (c === "inapp") return "Google, uygulama içi tarayıcılarda girişe izin vermiyor. Sayfayı Safari ya da Chrome'da aç.";
+  if (c === "auth/user-mismatch") return "Farklı bir Google hesabı seçtin. Silmek istediğin hesabı seç.";
   if (c === "file") return "Google girişi dosyayı çift tıklayıp açınca çalışmaz. Siteyi yayınladığın adresten ya da localhost'tan aç.";
   return "Giriş yapılamadı, tekrar dene.";
 }
@@ -672,7 +703,7 @@ $("scrim").addEventListener("click", closeDrawer);
 $("drawer").addEventListener("click", e => { e.stopPropagation(); if (e.target.closest("a[href^='#']")) closeDrawer(); });
 
 async function renderDrawer() {
-  $("dUser").hidden = !me; $("dIn").hidden = !me; $("dOut").hidden = !!me; $("dLogout").hidden = !me;
+  $("dUser").hidden = !me; $("dIn").hidden = !me; $("dOut").hidden = !!me; $("dLogout").hidden = !me; $("dDelAcc").hidden = !me;
   if (!me) return;
   $("dUname").textContent = me.name || "Hesabım";
   $("dMail").textContent = me.email || "";
@@ -726,7 +757,7 @@ function makeMenu(items, label) {
 
 // --- modallar ---
 function openModal(id) { $(id).hidden = false; const b = $(id).querySelector("[data-close]"); if (b) b.focus({ preventScroll: true }); $(id).firstElementChild.scrollTop = 0; }
-function closeModals() { for (const id of ["mCreate", "mDelete", "mHow", "mPriv", "mFb"]) $(id).hidden = true; pendingDelete = null; }
+function closeModals() { for (const id of ["mCreate", "mDelete", "mHow", "mPriv", "mFb", "mAcc"]) $(id).hidden = true; pendingDelete = null; }
 document.querySelectorAll(".modal").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m || e.target.hasAttribute("data-close")) closeModals(); });
 });
@@ -977,7 +1008,7 @@ function openFeedback(type, link, text) {
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { closeDrawer(); openModal(b.dataset.open); }));
 $("dFb").addEventListener("click", () => openFeedback("oneri"));
 $("footFb").addEventListener("click", () => openFeedback("oneri"));
-$("privFb").addEventListener("click", () => openFeedback("sikayet", "", "Hesabımın ve verilerimin silinmesini istiyorum."));
+$("privFb").addEventListener("click", () => openFeedback("sikayet", "", "Verilerimle ilgili isteğim: "));
 $("pReport").addEventListener("click", () => openFeedback("sikayet", pubName));
 $("fbForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -995,6 +1026,23 @@ $("fbForm").addEventListener("submit", async e => {
   try { await api.sendFeedback(x); store.set("fisilti_fb_last", String(Date.now())); closeModals(); toast("İletildi, teşekkürler"); }
   catch (ex) { console.error(ex); err.textContent = "Gönderilemedi, birazdan tekrar dene."; }
   finally { b.disabled = false; }
+});
+
+// --- hesabı silme ---
+$("dDelAcc").addEventListener("click", () => { closeDrawer(); $("maErr").textContent = ""; openModal("mAcc"); });
+$("maOk").addEventListener("click", async () => {
+  const b = $("maOk"), err = $("maErr"); if (!me) return;
+  err.textContent = ""; b.disabled = true; b.textContent = "Siliniyor…";
+  try {
+    await api.deleteAccount();
+    closeModals(); location.hash = ""; toast("Hesabın silindi");
+  } catch (e) {
+    console.error(e);
+    const auth = String(e.code || "").startsWith("auth/");
+    err.textContent = /popup-closed|cancelled-popup/.test(e.code || "") ? "Doğrulama tamamlanmadı, hiçbir şey silinmedi."
+      : auth && e.code !== "auth/requires-recent-login" ? loginMessage(e) : "Silme yarıda kaldı. Kalanları silmek için tekrar dene.";
+    if (!auth) route();
+  } finally { b.disabled = false; b.textContent = "Hesabımı kalıcı olarak sil"; }
 });
 
 // --- karanlık / aydınlık mod ---
