@@ -105,6 +105,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
   </div>
   <div class="dfoot">
     <button class="ditem" id="dHow" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Nasıl çalışır?</button>
+    <button class="ditem" id="dFb" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9.5h8M8 12.5h5"/></svg>Şikâyet ve öneri</button>
+    <button class="ditem" type="button" data-open="mPriv"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Gizlilik</button>
     <button class="ditem danger" id="dLogout" type="button" hidden><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Çıkış yap</button>
     <p class="small muted">Mesajlar anonimdir: yazanın adı, hesabı ya da e-postası kaydedilmez.</p>
   </div>
@@ -137,9 +139,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
     <section class="hero">
       <div>
         <h1>Linkini paylaş, arkadaşların sana anonim yazsın.</h1>
-        <p>Kendi Fısıltı linkini oluştur, hikâyene ya da gruba at. Linke girenler kim olduklarını söylemeden sana mesaj bırakır, mesajları sadece sen okursun.</p>
+        <p>Kendi Fısıltı linkini oluştur, hikâyene ya da gruba at. Linke girenler kim olduklarını söylemeden sana mesaj bırakır, mesajlar sadece senin gelen kutuna düşer.</p>
         <button class="btn gbtn" id="loginBtn" type="button"></button>
         <p class="err" id="lErr"></p>
+        <p class="small" style="margin:0">Giriş yapınca ne kaydediliyor? <button class="linkb" type="button" data-open="mPriv">Gizlilik</button></p>
       </div>
       <div class="notes" aria-hidden="true">
         <div class="note">Yeni yılda da böyle güzel enerjin olsun, iyi ki tanışmışız.<small>2 dk önce</small></div>
@@ -152,7 +155,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
     <section class="steps">
       <div class="step"><b>Linkini oluştur</b><span>Google hesabınla gir. En fazla 3 link açabilirsin; her birinin kendi sorusu ve ayrı gelen kutusu olur.</span></div>
       <div class="step"><b>Paylaş</b><span>Linki kopyala; Instagram hikâyene, WhatsApp grubuna ya da bio'na koy.</span></div>
-      <div class="step"><b>Oku</b><span>Gelen mesajlar anlık olarak kutuna düşer. Yazanın kim olduğu kaydedilmez.</span></div>
+      <div class="step"><b>Oku</b><span>Gelen mesajlar anlık olarak kutuna düşer. Yazanın adı ya da hesabı kaydedilmez.</span></div>
     </section>
   </div>
 
@@ -281,11 +284,12 @@ textarea{resize:vertical;min-height:150px;margin-top:14px;font-size:17px}
         <div class="row between"><span class="muted small">Anonim gönderilir · <span id="pCnt">0</span>/500</span><button class="btn" id="sendBtn">Gönder</button></div>
         <p class="err" id="pErr"></p>
       </form>
+      <p class="small muted" style="margin:6px 0 0"><button class="linkb" type="button" id="pReport">Bu linki şikâyet et</button></p>
     </div>
     <div class="card narrow pubcard" id="pSent" hidden>
       <img class="bear cbear" src="img/ayi-sevinc.webp" alt="" width="262" height="300">
       <h2>Gönderildi!</h2>
-      <p class="muted">Mesajın anonim olarak iletildi. Kimin yazdığı hiçbir yere kaydedilmedi.</p>
+      <p class="muted">Mesajın anonim olarak iletildi. Adın, hesabın ya da e-postan kaydedilmedi.</p>
       <div class="row"><button class="btn ghost" id="againBtn" type="button">Bir tane daha yaz</button><a class="btn" href="#">Sen de linkini oluştur</a></div>
     </div>
     <div class="card narrow pubcard" id="pNone" hidden>
@@ -305,10 +309,15 @@ footer{border-top:2px solid var(--rule);padding:22px 0 36px;font-size:14px;opaci
 .mbear{float:right;width:86px;margin:-8px 0 6px 12px}
 .mrow{clear:both;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
 .btn.red{background:var(--danger);color:#fff}
+.linkb{background:none;color:inherit;border-radius:4px;min-height:0;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline}
+.flinks{display:inline-flex;gap:18px;margin-left:10px}
+.priv h3{font-size:16px;margin:20px 0 6px}.priv p,.priv ul{margin:0}.priv ul{padding-left:20px;display:grid;gap:4px}
+select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:11px 14px}
+#fbText{margin-top:0;font-size:16px;min-height:130px}
 .howlist{margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px var(--shadow);max-width:calc(100% - 32px)}
 </style>
-<footer class="wrap">Fısıltı · Mesajlar anonimdir: yazan kişinin adı, hesabı ya da e-postası kaydedilmez.</footer>
+<footer class="wrap">Fısıltı · Mesajlar anonimdir: yazan kişinin adı, hesabı ya da e-postası kaydedilmez. <span class="flinks"><button class="linkb" type="button" data-open="mPriv">Gizlilik</button><button class="linkb" type="button" id="footFb">Şikâyet ve öneri</button></span></footer>
 
 <div class="modal" id="mCreate" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="mcTitle">
@@ -347,6 +356,45 @@ footer{border-top:2px solid var(--rule);padding:22px 0 36px;font-size:14px;opaci
       <li>Kutuya tıklayıp mesajları oku; istemediklerini <b>…</b> menüsünden sil.</li>
     </ol>
     <div class="mrow"><button class="btn" type="button" data-close>Anladım</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mPriv" hidden>
+  <div class="card priv" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+    <h2 id="mpTitle">Gizlilik</h2>
+    <p class="muted">Fısıltı bir öğrenci projesidir. Son güncelleme: 22 Aralık 2026.</p>
+    <h3>Giriş yaparsan</h3>
+    <p>Google bize yalnızca adını, e-posta adresini ve profil fotoğrafını verir. Şifreni görmeyiz, Gmail'ine erişemeyiz. Açtığın linkler, sorduğun sorular ve sana gelen mesajlar hesabına bağlı olarak saklanır.</p>
+    <h3>Mesaj yazarsan</h3>
+    <p>Yalnızca yazdığın metin ve gönderme zamanı kaydedilir. Adını, hesabını ya da e-postanı kaydetmeyiz, mesajı alan kişi de kim olduğunu görmez. Metnin içine kendin yazdığın bilgiler ise görünür. Şikâyet formuna e-posta yazarsan o da kaydedilir.</p>
+    <h3>Kim görebilir?</h3>
+    <ul>
+      <li>Mesajları, linkin sahibi görür. Diğer kullanıcılar göremez.</li>
+      <li>Site yöneticisi, veritabanını yönettiği için kayıtlara ve mesajlara teknik olarak erişebilir. Bunu şikâyet ya da arıza gibi gerekli durumlar için kullanır.</li>
+      <li>Linkinin adını ve sorunu, linki açan herkes görür.</li>
+    </ul>
+    <h3>Nerede saklanır?</h3>
+    <p>Linkler ve mesajlar Google Firebase'in Avrupa'daki veritabanında, giriş bilgileri Google'ın sunucularında durur. Site GitHub Pages'te yayınlanır, yazı tipleri Google Fonts'tan gelir. Bu hizmetler IP adresi gibi teknik kayıtlar tutabilir. Reklam ya da ziyaretçi takibi yoktur. Tema seçimin ve son gönderme zamanın tarayıcında saklanır.</p>
+    <h3>Nasıl sildirilir?</h3>
+    <p>Mesajları ve linklerini "…" menüsünden kendin silebilirsin. Silinen linkin mesajları da silinir, yalnızca kullanıcı adı tekrar alınmasın diye kapalı olarak kalır. Hesabının tamamen silinmesi için <button class="linkb" type="button" id="privFb">bize yaz</button> ve giriş yaptığın e-postayı ekle.</p>
+    <div class="mrow"><button class="btn" type="button" data-close>Kapat</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mFb" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mfTitle">
+    <h2 id="mfTitle">Şikâyet ve öneri</h2>
+    <p class="muted" style="margin:0">Yazdıkların site yöneticisine gider. <span id="fbLinkRow"></span></p>
+    <form id="fbForm" novalidate>
+      <label for="fbType">Konu</label>
+      <select id="fbType" name="fbType"><option value="oneri">Öneri</option><option value="sikayet">Şikâyet</option></select>
+      <label for="fbText">Mesajın</label>
+      <textarea id="fbText" name="fbText" rows="5" maxlength="1000"></textarea>
+      <label for="fbContact">E-postan (isteğe bağlı, cevap istersen)</label>
+      <input id="fbContact" name="fbContact" type="email" maxlength="100" autocomplete="email">
+      <p class="err" id="fbErr"></p>
+      <div class="mrow"><button class="btn ghost" type="button" data-close>Vazgeç</button><button class="btn" id="fbBtn">Gönder</button></div>
+    </form>
   </div>
 </div>
 
@@ -425,6 +473,7 @@ function previewBackend() {
       (d.messages[name] ||= []).push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, createdAt: Date.now() });
       save(d);
     },
+    async sendFeedback(x) { await wait(200); const d = load(); (d.feedback ||= []).push({ ...x, createdAt: Date.now() }); save(d); },
     watchMessages(name, cb) {
       const f = () => cb((load().messages[name] || []).slice().sort((a, b) => b.createdAt - a.createdAt).map(m => ({ ...m, createdAt: new Date(m.createdAt) })));
       subs.add(f); f();
@@ -510,6 +559,8 @@ async function firebaseBackend() {
     sendMessage(name, text) {
       return F.addDoc(F.collection(db, "usernames", name, "messages"), { text, createdAt: F.serverTimestamp() });
     },
+    // Şikâyet ve öneriler: siteden kimse okuyamaz, yönetici Firebase panelinden bakar
+    sendFeedback(x) { return F.addDoc(F.collection(db, "feedback"), { ...x, createdAt: F.serverTimestamp() }); },
     watchMessages(name, cb) {
       const q = F.query(F.collection(db, "usernames", name, "messages"), F.orderBy("createdAt", "desc"), F.limit(200));
       return F.onSnapshot(q,
@@ -674,8 +725,8 @@ function makeMenu(items, label) {
 }
 
 // --- modallar ---
-function openModal(id) { $(id).hidden = false; const b = $(id).querySelector("[data-close]"); if (b) b.focus(); }
-function closeModals() { for (const id of ["mCreate", "mDelete", "mHow"]) $(id).hidden = true; pendingDelete = null; }
+function openModal(id) { $(id).hidden = false; const b = $(id).querySelector("[data-close]"); if (b) b.focus({ preventScroll: true }); $(id).firstElementChild.scrollTop = 0; }
+function closeModals() { for (const id of ["mCreate", "mDelete", "mHow", "mPriv", "mFb"]) $(id).hidden = true; pendingDelete = null; }
 document.querySelectorAll(".modal").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m || e.target.hasAttribute("data-close")) closeModals(); });
 });
@@ -796,6 +847,7 @@ function msgCard(m) {
   c.append(
     makeMenu([
       { label: "Metni kopyala", run: async () => toast((await copyText(m.text)) ? "Mesaj kopyalandı" : "Kopyalanamadı") },
+      { label: "Şikâyet et", run: () => openFeedback("sikayet", cur.username, 'Şikâyet ettiğim mesaj: "' + m.text + '"\n\nNedeni: ') },
       { label: "Sil", danger: true, run: async () => {
           try { await api.deleteMessage(cur.username, m.id); toast("Mesaj silindi"); }
           catch (e) { console.error(e); toast("Silinemedi"); } } }
@@ -911,6 +963,39 @@ $("sendForm").addEventListener("submit", async e => {
 });
 
 $("againBtn").addEventListener("click", () => { $("pSent").hidden = true; $("pCard").hidden = false; $("pText").focus(); });
+
+// --- gizlilik, şikâyet ve öneri ---
+let fbLink = "";
+function openFeedback(type, link, text) {
+  closeDrawer(); closeModals();
+  $("fbForm").reset(); $("fbErr").textContent = "";
+  fbLink = link || "";
+  $("fbLinkRow").textContent = fbLink ? "İlgili link: @" + fbLink : "";
+  $("fbType").value = type; $("fbText").value = (text || "").slice(0, 1000);
+  $("mFb").hidden = false; $("fbText").focus();
+}
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { closeDrawer(); openModal(b.dataset.open); }));
+$("dFb").addEventListener("click", () => openFeedback("oneri"));
+$("footFb").addEventListener("click", () => openFeedback("oneri"));
+$("privFb").addEventListener("click", () => openFeedback("sikayet", "", "Hesabımın ve verilerimin silinmesini istiyorum."));
+$("pReport").addEventListener("click", () => openFeedback("sikayet", pubName));
+$("fbForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = $("fbText").value.trim(), contact = $("fbContact").value.trim(), err = $("fbErr");
+  err.textContent = "";
+  if (!text) { err.textContent = "Önce bir şey yaz."; return; }
+  if (contact && !$("fbContact").checkValidity()) { err.textContent = "E-posta adresi hatalı görünüyor. Boş da bırakabilirsin."; return; }
+  if (!navigator.onLine) { err.textContent = "İnternet bağlantın yok, bağlanınca tekrar dene."; return; }
+  const left = COOLDOWN - (Date.now() - (+store.get("fisilti_fb_last") || 0));
+  if (left > 0) { err.textContent = Math.ceil(left / 1000) + " saniye sonra tekrar gönderebilirsin."; return; }
+  const x = { type: $("fbType").value, text };
+  if (fbLink) x.link = fbLink;
+  if (contact) x.contact = contact;
+  const b = $("fbBtn"); b.disabled = true;
+  try { await api.sendFeedback(x); store.set("fisilti_fb_last", String(Date.now())); closeModals(); toast("İletildi, teşekkürler"); }
+  catch (ex) { console.error(ex); err.textContent = "Gönderilemedi, birazdan tekrar dene."; }
+  finally { b.disabled = false; }
+});
 
 // --- karanlık / aydınlık mod ---
 // Seçim kendi "data-mode" ayarında tutulur; sayfayı gömen bir pencere "data-theme"yı değiştirse de anahtar çalışır.
