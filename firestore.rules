@@ -6,6 +6,22 @@ service cloud.firestore {
     function userDoc(name) { return /databases/$(database)/documents/usernames/$(name); }
     function slotDoc(uid, slot) { return /databases/$(database)/documents/slots/$(uid + '_' + string(slot)); }
 
+    // feedback/{id} -> { type, text, link?, contact?, createdAt }   (şikâyet ve öneriler)
+    // Herkes gönderebilir; siteden kimse okuyamaz, yönetici Firebase panelinden bakar.
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type', 'text', 'link', 'contact', 'createdAt'])
+        && request.resource.data.type in ['oneri', 'sikayet']
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.get('link', '') is string
+        && request.resource.data.get('link', '').size() <= 20
+        && request.resource.data.get('contact', '') is string
+        && request.resource.data.get('contact', '').size() <= 100
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
     // slots/{uid_0|1|2} -> { name, uid, slot }
     // Her hesabın yalnızca 3 slotu var: 3 link sınırını bu sağlar.
     match /slots/{sid} {
