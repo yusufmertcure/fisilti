@@ -72,8 +72,10 @@ service cloud.firestore {
             && request.resource.data.prompt.size() <= 100)
           ||
           // linki silme (kapatma) + slotu aynı işlemde boşaltma
-          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active', 'prompt'])
             && request.resource.data.active == false
+            && request.resource.data.prompt is string
+            && request.resource.data.prompt.size() <= 100
             && !existsAfter(slotDoc(request.auth.uid, resource.data.slot)))
         );
 
