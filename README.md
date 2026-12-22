@@ -2,7 +2,7 @@
 
 Anonim mesaj linki sitesi. Google ile giriş yapan kişi en fazla 3 link açar, linke girenler giriş yapmadan ona anonim mesaj bırakır.
 
-**Canlı site:** https://yusufmertcure.github.io/fisilti/
+**Canlı site:** https://fisilti.me
 
 ## Özellikler
 
