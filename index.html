@@ -156,7 +156,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
     </section>
     <section class="steps">
       <div class="step"><b>Linkini oluştur</b><span>Google hesabınla gir. En fazla 3 link açabilirsin; her birinin kendi sorusu ve ayrı gelen kutusu olur.</span></div>
-      <div class="step"><b>Paylaş</b><span>Linki kopyala; Instagram hikâyene, WhatsApp grubuna ya da bio'na koy.</span></div>
+      <div class="step"><b>Paylaş</b><span>Hazır hikâye fotoğrafını Instagram'da paylaş ya da linkini WhatsApp grubuna ve bio'na koy.</span></div>
       <div class="step"><b>Oku</b><span>Gelen mesajlar anlık olarak kutuna düşer. Yazanın adı ya da hesabı kaydedilmez.</span></div>
     </section>
   </div>
@@ -180,6 +180,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .bstat{margin-top:auto;display:flex;align-items:baseline;gap:8px}
 .bstat b{font-family:Unbounded,sans-serif;font-size:44px;line-height:1;color:var(--acct)}
 .blast{color:var(--soft);font-size:14px;margin:8px 0 0}
+.bshare{position:relative;z-index:2;align-self:flex-start;margin-top:14px;min-height:40px;padding:0 18px}
+.btn svg{width:18px;height:18px;flex:none}
 .add{background:transparent;color:var(--on);box-shadow:none;border:3px dashed var(--rule);border-radius:20px;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:250px;padding:24px}
 .add::before{display:none}
 .add:hover{border-color:var(--acc);background:transparent}
@@ -242,7 +244,7 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
         <code id="dLink"></code>
         <div class="row">
           <button class="btn" id="copyBtn" type="button">Linki kopyala</button>
-          <button class="btn ghost" id="shareBtn" type="button" hidden>Paylaş</button>
+          <button class="btn ghost" id="shareBtn" type="button">Paylaş</button>
           <a class="btn ghost" id="openLink" href="#">Linki aç</a>
         </div>
         <form id="promptForm">
@@ -254,7 +256,7 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
       </div>
       <div>
         <div class="inhead"><h2>Mesajlar</h2><span id="dCount" class="pill"></span></div>
-        <div class="empty" id="msgEmpty" hidden><img class="bear ebear" src="img/ayi-uyku.webp" alt="" width="300" height="209"><span id="msgEmptyText">Henüz mesaj yok. Linkini kopyalayıp paylaş, ilk mesaj gelince burada anında görünecek.</span></div>
+        <div class="empty" id="msgEmpty" hidden><img class="bear ebear" src="img/ayi-uyku.webp" alt="" width="300" height="209"><span id="msgEmptyText">Henüz mesaj yok. Linkini paylaş, ilk mesaj gelince burada anında görünecek.</span></div>
         <div id="msgList"></div>
       </div>
     </div>
@@ -286,7 +288,7 @@ textarea{resize:vertical;min-height:150px;margin-top:14px;font-size:17px}
         <div class="row between"><span class="muted small">Anonim gönderilir · <span id="pCnt">0</span>/500</span><button class="btn" id="sendBtn">Gönder</button></div>
         <p class="err" id="pErr"></p>
       </form>
-      <p class="small muted" style="margin:6px 0 0"><button class="linkb" type="button" id="pReport">Bu linki şikâyet et</button></p>
+      <p class="small muted" style="margin:6px 0 0">Linkin sahibi mesajını paylaşabilir. <button class="linkb" type="button" id="pReport">Bu linki şikâyet et</button></p>
     </div>
     <div class="card narrow pubcard" id="pSent" hidden>
       <img class="bear cbear" src="img/ayi-sevinc.webp" alt="" width="262" height="300">
@@ -317,6 +319,12 @@ footer{border-top:2px solid var(--rule);padding:22px 0 36px;font-size:14px;opaci
 select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:11px 14px}
 #fbText{margin-top:0;font-size:16px;min-height:130px}
 .howlist{margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
+.sbox{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
+.sprev{width:100%;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:var(--t15);display:block}
+.sacts{display:grid;gap:10px}.sacts .btn{width:100%;padding:0 14px}
+.sapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.sapps .btn{padding:0 8px;font-size:15px}.sapps .btn:last-child{grid-column:1/-1}
+@media(max-width:420px){.sbox{grid-template-columns:112px minmax(0,1fr);gap:14px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px var(--shadow);max-width:calc(100% - 32px)}
 </style>
 <footer class="wrap">Fısıltı · Mesajlar anonimdir: yazan kişinin adı, hesabı ya da e-postası kaydedilmez. <span class="flinks"><button class="linkb" type="button" data-open="mPriv">Gizlilik</button><button class="linkb" type="button" id="footFb">Şikâyet ve öneri</button></span></footer>
@@ -346,6 +354,25 @@ select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--
   </div>
 </div>
 
+<div class="modal" id="mShare" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="msTitle">
+    <h2 id="msTitle">Linkini paylaş</h2>
+    <p class="muted small" style="margin:0" id="msSub"></p>
+    <div class="sbox">
+      <img class="sprev" id="msPrev" alt="Paylaşılacak fotoğrafın önizlemesi">
+      <div class="sacts">
+        <button class="btn" type="button" id="msPhoto" hidden>Fotoğrafı paylaş</button>
+        <button class="btn" type="button" id="msSave">Fotoğrafı indir</button>
+        <button class="btn ghost" type="button" id="msCopy">Linki kopyala</button>
+        <div class="sapps" id="msApps"><a class="btn ghost" id="msWa" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="msTg" target="_blank" rel="noopener">Telegram</a><a class="btn ghost" id="msX" target="_blank" rel="noopener">X</a></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin:14px 0 0" id="msTip"></p>
+    <p class="err" id="msErr"></p>
+    <div class="mrow"><button class="btn ghost" type="button" data-close>Kapat</button></div>
+  </div>
+</div>
+
 <div class="modal" id="mHow" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="mhTitle">
     <img class="bear mbear" src="img/ayi-el.webp" alt="" width="242" height="300">
@@ -353,7 +380,7 @@ select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--
     <ol class="howlist">
       <li>Google hesabınla giriş yap.</li>
       <li>Gelen kutularında <b>+</b> ile link aç. En fazla 3 link açabilirsin, her birinin kendi sorusu olur.</li>
-      <li>Kutunun sağ üstündeki <b>…</b> menüsünden linki kopyala ve paylaş.</li>
+      <li>Kutudaki <b>Paylaş</b> düğmesine bas: hikâye fotoğrafını ya da linkini gönder.</li>
       <li>Linke girenler giriş yapmadan sana mesaj bırakır. Yazanın adı, hesabı ya da e-postası kaydedilmez.</li>
       <li>Kutuya tıklayıp mesajları oku; istemediklerini <b>…</b> menüsünden sil.</li>
     </ol>
@@ -373,14 +400,14 @@ select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--
 <div class="modal" id="mPriv" hidden>
   <div class="card priv" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
     <h2 id="mpTitle">Gizlilik</h2>
-    <p class="muted">Fısıltı bir öğrenci projesidir. Son güncelleme: 22 Aralık 2026.</p>
+    <p class="muted">Fısıltı bir öğrenci projesidir. Son güncelleme: 24 Aralık 2026.</p>
     <h3>Giriş yaparsan</h3>
     <p>Google bize yalnızca adını, e-posta adresini ve profil fotoğrafını verir. Şifreni görmeyiz, Gmail'ine erişemeyiz. Açtığın linkler, sorduğun sorular ve sana gelen mesajlar hesabına bağlı olarak saklanır.</p>
     <h3>Mesaj yazarsan</h3>
     <p>Yalnızca yazdığın metin ve gönderme zamanı kaydedilir. Adını, hesabını ya da e-postanı kaydetmeyiz, mesajı alan kişi de kim olduğunu görmez. Metnin içine kendin yazdığın bilgiler ise görünür. Şikâyet formuna e-posta yazarsan o da kaydedilir.</p>
     <h3>Kim görebilir?</h3>
     <ul>
-      <li>Mesajları, linkin sahibi görür. Diğer kullanıcılar göremez.</li>
+      <li>Mesajları, linkin sahibi görür. Diğer kullanıcılar göremez, ama linkin sahibi isterse mesajı fotoğraf olarak paylaşabilir.</li>
       <li>Site yöneticisi, veritabanını yönettiği için kayıtlara ve mesajlara teknik olarak erişebilir. Bunu şikâyet ya da arıza gibi gerekli durumlar için kullanır.</li>
       <li>Linkinin adını ve sorunu, linki açan herkes görür.</li>
     </ul>
@@ -437,6 +464,7 @@ const NAME_RE = /^[a-z0-9][a-z0-9-]{1,18}[a-z0-9]$/;
 const DEFAULT_PROMPT = "Bana anonim bir şey söyle";
 const BOW = '<svg viewBox="0 0 64 34" aria-hidden="true"><path class="c1" d="M32 18C24 2 6 0 8 12s16 9 24 6zM32 18c8-16 26-18 24-6s-16 9-24 6z"/><path class="c2" d="M29 19l-7 14 6-2 3 3zM35 19l7 14-6-2-3 3z"/><circle class="c2" cx="32" cy="18" r="5"/></svg>';
 const PLUS = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="c1" cx="32" cy="32" r="30"/><path class="addp" d="M32 18v28M18 32h28" stroke-width="6" stroke-linecap="round"/></svg>';
+const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>';
 const GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
@@ -621,7 +649,7 @@ async function firebaseBackend() {
 let api, me = null, authReady = false, myLinks = [], cur = null, unsubs = [], routeTok = 0, pubName = null, pubProf = null, openMenu = null, pendingDelete = null;
 const VIEWS = ["v-loading", "v-landing", "v-boxes", "v-inbox", "v-public"];
 const show = v => VIEWS.forEach(id => { $(id).hidden = id !== v; });
-const linkFor = name => location.origin + location.pathname + "#u-" + name;
+const linkFor = name => location.origin.replace(/^http:(?=\/\/fisilti\.me$)/, "https:") + location.pathname + "#u-" + name;
 const msgCards = new Map();
 const EMPTY_TEXT = $("msgEmptyText").textContent;
 
@@ -758,7 +786,7 @@ function makeMenu(items, label) {
 
 // --- modallar ---
 function openModal(id) { $(id).hidden = false; const b = $(id).querySelector("[data-close]"); if (b) b.focus({ preventScroll: true }); $(id).firstElementChild.scrollTop = 0; }
-function closeModals() { for (const id of ["mCreate", "mDelete", "mHow", "mPriv", "mFb", "mAcc"]) $(id).hidden = true; pendingDelete = null; }
+function closeModals() { for (const id of ["mShare", "mCreate", "mDelete", "mHow", "mPriv", "mFb", "mAcc"]) $(id).hidden = true; pendingDelete = null; }
 document.querySelectorAll(".modal").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m || e.target.hasAttribute("data-close")) closeModals(); });
 });
@@ -783,6 +811,122 @@ function askDelete(link, count) {
   $("mDelete").hidden = false;
   $("mdOk").focus();
 }
+
+// --- paylaşma: link ve hikâye fotoğrafı (1080x1920) ---
+let shareLink = "", shareFile = null, shareUrl = "", shareTok = 0;
+const coarse = matchMedia("(pointer: coarse)");
+
+function wrapText(x, text, max) {
+  const out = [];
+  for (const para of text.split(/\r?\n/)) {
+    let line = "";
+    for (let w of para.split(/\s+/).filter(Boolean)) {
+      const t = line ? line + " " + w : w;
+      if (x.measureText(t).width <= max) { line = t; continue; }
+      if (line) out.push(line);
+      line = "";
+      for (const ch of w) {                      // satıra sığmayan upuzun kelimeyi böl
+        if (line && x.measureText(line + ch).width > max) { out.push(line); line = ""; }
+        line += ch;
+      }
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+async function storyPhoto(link, message) {
+  const W = 1080, H = 1920, css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+  const prompt = link.prompt || DEFAULT_PROMPT, main = message || prompt;
+  const HEAD = 'Unbounded, "DM Sans", sans-serif', BODY = '"DM Sans", system-ui, sans-serif';
+  const sample = main + link.username + "ğışİ";
+  const bear = new Image(); bear.src = message ? "img/ayi-sevinc.webp" : "img/ayi-kalp.webp";
+  const slow = new Promise(ok => setTimeout(ok, 4000));
+  await Promise.race([slow, Promise.allSettled([bear.decode(), document.fonts.load("700 60px Unbounded", sample), document.fonts.load("700 60px \"DM Sans\"", sample), document.fonts.load("500 60px \"DM Sans\"", sample)])]);
+  const c = el("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = v("--bg"); x.fillRect(0, 0, W, H);
+  x.fillStyle = v("--dot");
+  for (let i = 0, y = 30; y < H; y += 60, i++) for (let q = i % 2 ? 60 : 30; q < W; q += 60) { x.beginPath(); x.arc(q, y, i % 2 ? 2 : 3, 0, 7); x.fill(); }
+  const L = 90, CW = W - 180, PAD = 70, IN = CW - PAD * 2;
+  // yazı boyu: kutuya sığana kadar küçült
+  const font = message ? s => "500 " + s + "px " + BODY : s => "700 " + s + "px " + HEAD;
+  let size = message ? 62 : 72, lines;
+  const maxH = message ? 700 : 520, lh = message ? 1.35 : 1.22;
+  for (;; size -= 2) { x.font = font(size); lines = wrapText(x, main, IN); if (size <= 26 || lines.length * size * lh <= maxH) break; }
+  const topLines = message ? (x.font = "700 38px " + BODY, wrapText(x, prompt, IN - 180).slice(0, 3)) : ["@" + link.username];
+  const topH = topLines.length * 50, bodyH = lines.length * size * lh;
+  const cardH = 28 + 60 + topH + 34 + bodyH + 34 + 44 + 56, gap = 56, pillH = 104, capH = 70, bearH = 330, over = 58;
+  const total = bearH - over + cardH + gap + capH + pillH;
+  let y = Math.max(200, (H - total) / 2 - 20) + bearH - over;
+  // kart
+  const box = (bx, by, bw, bh, rad) => { x.beginPath(); x.moveTo(bx + rad, by); x.arcTo(bx + bw, by, bx + bw, by + bh, rad); x.arcTo(bx + bw, by + bh, bx, by + bh, rad); x.arcTo(bx, by + bh, bx, by, rad); x.arcTo(bx, by, bx + bw, by, rad); x.closePath(); };
+  x.save(); x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = 60; x.shadowOffsetY = 26; x.fillStyle = v("--paper"); box(L, y, CW, cardH, 54); x.fill(); x.restore();
+  x.save(); box(L, y, CW, cardH, 54); x.clip(); x.fillStyle = v("--acc"); x.fillRect(L, y, CW, 28); x.restore();
+  if (bear.naturalWidth) { const bw = bearH * bear.naturalWidth / bear.naturalHeight; x.drawImage(bear, W - L - bw - 34, y - bearH + over, bw, bearH); }
+  x.textBaseline = "alphabetic"; x.textAlign = "left";
+  let ty = y + 28 + 60 + 38;
+  x.fillStyle = message ? v("--soft") : v("--acct"); x.font = "700 " + (message ? 38 : 44) + "px " + BODY;
+  for (const l of topLines) { x.fillText(l, L + PAD, ty); ty += 50; }
+  ty = y + 28 + 60 + topH + 34;
+  x.fillStyle = v("--ink"); x.font = font(size);
+  lines.forEach((l, i) => x.fillText(l, L + PAD, ty + size * .9 + i * size * lh));
+  x.fillStyle = v("--soft"); x.font = "500 34px " + BODY;
+  x.fillText(message ? "Bana gelen anonim mesaj" : "Kim olduğunu söylemeden yaz", L + PAD, ty + bodyH + 34 + 34);
+  // link
+  y += cardH + gap;
+  x.textAlign = "center"; x.fillStyle = v("--on"); x.font = "700 40px " + BODY;
+  x.fillText(message ? "Sen de bana anonim yaz" : "Linkime gir, anonim mesaj bırak", W / 2, y + 40);
+  y += capH;
+  const url = linkFor(link.username).replace(/^https?:\/\//, "");
+  let us = 46; do { x.font = "700 " + us + "px " + BODY; us -= 2; } while (us > 20 && x.measureText(url).width > CW - 100);
+  const pw = Math.min(CW, x.measureText(url).width + 100);
+  x.fillStyle = v("--acc"); box((W - pw) / 2, y, pw, pillH, pillH / 2 - 1); x.fill();
+  x.fillStyle = v("--onacc"); x.textBaseline = "middle"; x.fillText(url, W / 2, y + pillH / 2 + 3);
+  const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
+  if (!blob) throw new Error("foto");
+  return new File([blob], "fisilti-" + link.username + ".png", { type: "image/png" });
+}
+
+async function openShare(link, message) {
+  const tok = ++shareTok;
+  shareLink = linkFor(link.username); shareFile = null;
+  $("msTitle").textContent = message ? "Mesajı paylaş" : "Linkini paylaş";
+  $("msSub").textContent = shareLink.replace(/^https?:\/\//, "");
+  $("msTip").textContent = "Instagram'da fotoğraftaki linke tıklanmaz. Hikâyene çıkartmalardan Bağlantı'yı ekleyip linkini yapıştır.";
+  $("msErr").textContent = "";
+  $("msApps").hidden = !!message;
+  const text = "Bana anonim bir şey yaz: ";
+  $("msWa").href = "https://wa.me/?text=" + encodeURIComponent(text + shareLink);
+  $("msTg").href = "https://t.me/share/url?url=" + encodeURIComponent(shareLink) + "&text=" + encodeURIComponent(text.trim());
+  $("msX").href = "https://x.com/intent/post?text=" + encodeURIComponent(text + shareLink);
+  $("msPrev").removeAttribute("src"); $("msPhoto").hidden = true; $("msSave").className = "btn"; $("msSave").disabled = true;
+  openModal("mShare");
+  try {
+    const f = await storyPhoto(link, message);
+    if (tok !== shareTok) return;
+    shareFile = f;
+    if (shareUrl) URL.revokeObjectURL(shareUrl);
+    shareUrl = URL.createObjectURL(f);
+    $("msPrev").src = shareUrl; $("msSave").disabled = false;
+    if (coarse.matches && navigator.canShare && navigator.canShare({ files: [f] })) { $("msPhoto").hidden = false; $("msSave").className = "btn ghost"; }
+  } catch (e) { console.error(e); if (tok === shareTok) $("msErr").textContent = "Fotoğraf hazırlanamadı, ama linkini kopyalayabilirsin."; }
+}
+$("msPhoto").addEventListener("click", async () => {
+  if (!shareFile) return;
+  copyText(shareLink).then(ok => { if (ok) toast("Linkin de kopyalandı"); });
+  try { await navigator.share({ files: [shareFile] }); }
+  catch (e) { if (e.name !== "AbortError") { console.error(e); $("msErr").textContent = "Paylaşma açılmadı. Fotoğrafı indirip Instagram'dan ekle."; } }
+});
+$("msSave").addEventListener("click", () => {
+  if (!shareFile) return;
+  const a = el("a"); a.href = shareUrl; a.download = shareFile.name; document.body.append(a); a.click(); a.remove();
+});
+$("msCopy").addEventListener("click", async () => {
+  const b = $("msCopy");
+  b.textContent = (await copyText(shareLink)) ? "Kopyalandı!" : "Kopyalanamadı";
+  setTimeout(() => { b.textContent = "Linki kopyala"; }, 2000);
+});
 
 // --- sayfalar ---
 function route() {
@@ -834,10 +978,13 @@ function boxCard(L) {
   const num = el("b", null, "0");
   const stat = el("div", "bstat"); stat.append(num, el("span", null, "mesaj"));
   const last = el("p", "blast", "Yükleniyor…");
+  const share = el("button", "btn bshare"); share.type = "button"; share.innerHTML = SHARE;
+  share.append(document.createTextNode("Paylaş")); share.setAttribute("aria-label", "@" + L.username + " linkini paylaş");
+  share.addEventListener("click", () => openShare(L));
   c.append(bow,
     el("p", "bname", "@" + L.username),
     el("p", "bprompt", L.prompt || DEFAULT_PROMPT),
-    stat, last, cover,
+    stat, last, cover, share,
     makeMenu([
       { label: "Mesajları gör", run: () => { location.hash = "kutu-" + L.username; } },
       { label: "Linki kopyala", run: async () => toast((await copyText(linkFor(L.username))) ? "Link kopyalandı" : "Kopyalanamadı") },
@@ -878,6 +1025,7 @@ function msgCard(m) {
   const c = el("article", "msg");
   c.append(
     makeMenu([
+      { label: "Foto olarak paylaş", run: () => openShare(cur, m.text) },
       { label: "Metni kopyala", run: async () => toast((await copyText(m.text)) ? "Mesaj kopyalandı" : "Kopyalanamadı") },
       { label: "Şikâyet et", run: () => openFeedback("sikayet", cur.username, 'Şikâyet ettiğim mesaj: "' + m.text + '"\n\nNedeni: ') },
       { label: "Sil", danger: true, run: async () => {
@@ -970,8 +1118,8 @@ $("copyBtn").addEventListener("click", async () => {
   setTimeout(() => { b.textContent = "Linki kopyala"; }, 2000);
 });
 
-$("shareBtn").addEventListener("click", async () => {
-  try { await navigator.share({ title: "Bana anonim mesaj gönder", url: $("dLink").textContent }); } catch {}
+$("shareBtn").addEventListener("click", () => {
+  if (cur) openShare(cur);
 });
 
 $("pText").addEventListener("input", e => { $("pCnt").textContent = e.target.value.length; });
@@ -1062,7 +1210,6 @@ syncTheme();
 
 // --- başlat ---
 (async () => {
-  if (navigator.share && !PREVIEW) $("shareBtn").hidden = false;
   try { api = PREVIEW ? previewBackend() : await firebaseBackend(); }
   catch (e) { return fail(new Error("Firebase yüklenemedi (" + e.message + ")")); }
   api.onAuth(u => {
